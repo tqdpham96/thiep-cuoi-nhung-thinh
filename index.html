@@ -116,7 +116,7 @@ img{display:block;width:100%;height:auto}
  <h2 class="r ch">THE OPERA WEDDING<br>&amp; CONVENTION CENTER</h2>
  <p class="r up">Địa chỉ: Lô 18A Lê Hồng Phong, Kiều Sơn,<br>Hải An, Hải Phòng</p>
  <a class="dir r up" href="https://www.google.com/maps/search/?api=1&amp;query=The+Opera+Wedding+%26+Convention+Center%2C+L%C3%B4+18A+L%C3%AA+H%E1%BB%93ng+Phong%2C+H%E1%BA%A3i+An%2C+H%E1%BA%A3i+Ph%C3%B2ng" target="_blank" rel="noopener">CHỈ ĐƯỜNG</a><br>
- <a class="btn r up" href="#rsvp" hidden>Xác nhận tham dự</a>
+ <a class="btn r up" href="#rsvp">Xác nhận tham dự</a>
  <svg class="flora r dw" style="left:-9%"><use href="#fl"/></svg><svg class="flora r dw" style="right:-9%;width:58%;--d:.3s"><g transform="translate(240 0) scale(-1 1)"><use href="#fl" width="240" height="222" y="0"/></g></svg>
 </section>
 
@@ -197,8 +197,8 @@ img{display:block;width:100%;height:auto}
 <section id="al"><div class="w"><div id="rail" tabindex="0" aria-label="Album ảnh"></div>
  <button class="ar" id="pv" style="left:0" aria-label="Ảnh trước"><svg viewBox="0 0 20 24"><path d="M14 3L5 12l9 9"/></svg></button><button class="ar" id="nx" style="right:0" aria-label="Ảnh sau"><svg viewBox="0 0 20 24"><path d="M6 3l9 9-9 9"/></svg></button></div>
  <div id="th"></div></section>
-<section id="rsvp" hidden><p class="r up">Hãy xác nhận sự có mặt của bạn để chúng mình chuẩn bị đón tiếp một cách chu đáo nhất.<br>Trân trọng!</p>
- <form id="f" name="xac-nhan-tham-du" method="POST" data-netlify="true" netlify-honeypot="bo-trong"><input type="hidden" name="form-name" value="xac-nhan-tham-du"><span hidden><input name="bo-trong" tabindex="-1" autocomplete="off" aria-label="Bỏ trống"></span><input id="ten" name="ten" class="r up" placeholder="Tên của bạn" aria-label="Tên của bạn" autocomplete="name" required>
+<section id="rsvp"><p class="r up">Hãy xác nhận sự có mặt của bạn để chúng mình chuẩn bị đón tiếp một cách chu đáo nhất.<br>Trân trọng!</p>
+ <form id="f"><span hidden><input name="bo-trong" tabindex="-1" autocomplete="off" aria-label="Bỏ trống"></span><input id="ten" name="ten" class="r up" placeholder="Tên của bạn" aria-label="Tên của bạn" autocomplete="name" required>
  <textarea id="loi" name="loi-nhan" class="r up" placeholder="Gửi lời nhắn đến cô dâu chú rể" aria-label="Lời nhắn"></textarea>
  <select id="den" name="tham-du" class="r up" aria-label="Bạn sẽ đến chứ?" required><option value="">Bạn sẽ đến chứ?</option><option>Mình chắc chắn sẽ đến</option><option>Xin lỗi, mình bận rồi</option></select>
  <select id="so" name="so-nguoi" class="r up" aria-label="Bạn tham dự cùng ai?"><option value="">Bạn tham dự cùng ai?</option><option>1 người</option><option>2 người</option><option>3 người</option><option>4 người</option></select>
@@ -250,8 +250,10 @@ rail.onscroll=()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);if(i!==c
 rail.onclick=e=>{const t=e.target.closest('button');if(!t)return;$('lb').querySelector('img').src=(e.target.tagName=='IMG'?e.target:t.querySelector('img')).src;$('lb').showModal()};
 // popup
 document.querySelectorAll('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.className==='x')d.close()});
+// Google Form nhận câu trả lời: điền link .../formResponse và mã entry của từng câu
+const GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSdAd9jjCc8Yw9JYJjIw4fy_CZ3n7_iDIxzuqAxfbhENHpeIqg/formResponse',ten:'entry.1996515951','loi-nhan':'entry.1555842566','tham-du':'entry.1768482207','so-nguoi':'entry.2003505056','khach-cua':'entry.1642000134'};
 $('f').onsubmit=async e=>{e.preventDefault();const b=$('send'),t=b.textContent,er=$('er');er.hidden=true;b.disabled=true;b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
-try{const res=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData($('f'))).toString()});if(!res.ok)throw 0;$('f').reset();$('ty').showModal()}catch{er.hidden=false}
+try{const d=new FormData($('f')),p=new URLSearchParams();if(!GF.url)throw 0;for(const k in GF)if(k!=='url'&&d.get(k))p.append(GF[k],d.get(k).replace(/\s*\n\s*/g,' '));if(!d.get('bo-trong'))await fetch(GF.url,{method:'POST',mode:'no-cors',body:p});$('f').reset();$('ty').showModal()}catch{er.hidden=false}
 b.disabled=false;b.textContent=t};
 // nhạc
 const au=$('au'),mu=$('mu');mu.onclick=()=>{if(au.paused)au.play().catch(()=>{});else au.pause()};
