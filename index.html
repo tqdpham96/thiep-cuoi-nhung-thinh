@@ -9,17 +9,17 @@
 <meta property="og:description" content="Trân trọng kính mời bạn tới dự lễ cưới của chúng mình.">
 <meta property="og:image" content="https://tqdpham96.github.io/thiep-cuoi-nhung-thinh/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="fonts.css?v=2">
 <style>
 :root{color-scheme:light;--u:calc(min(100vw,460px)/400);--moss:#2f3d1c;--moss2:#3f521f;--leaf:#3f7a1c;--ink:#2b2f22;--soft:#6d7261}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:#18210f;color:var(--ink);font:calc(14*var(--u))/1.6 Lora,Georgia,serif;overflow-x:clip}
-#card{position:relative;width:min(100%,460px);margin:0 auto;background:#fff;overflow:clip;box-shadow:0 0 60px rgba(0,0,0,.4)}
+#card{position:relative;width:min(100%,460px);margin:0 auto;background:#f6f5f0 url(img/nen.jpg) 50% 0/100% auto repeat-y;overflow:clip;box-shadow:0 0 60px rgba(0,0,0,.4)}
 section{position:relative;text-align:center}
 h1,h2,p,figure{margin:0;font-weight:400}
 img{display:block;width:100%;height:auto}
-.sc{font-family:WindSong,'Segoe Script',cursive;font-weight:400;text-transform:none;line-height:1.1;white-space:nowrap}
+.sc{font-family:'Imperial Script','Segoe Script',cursive;font-weight:400;text-transform:none;word-spacing:.14em;line-height:1.12;white-space:nowrap}
 .flora{position:absolute;pointer-events:none;opacity:var(--op,1)}
 .bar{display:block;width:1px;height:calc(28*var(--u));background:currentColor;margin:calc(14*var(--u)) auto}
 .btn{display:inline-block;border:0;border-radius:99px;background:var(--moss2);color:#fff;font:inherit;text-transform:uppercase;text-decoration:none;cursor:pointer}
@@ -54,10 +54,12 @@ img{display:block;width:100%;height:auto}
 #hero img{height:calc(640*var(--u));object-fit:cover;object-position:50% 35%}
 #hero figure{position:relative;overflow:hidden}
 #hero figure::after{content:"";position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(18,25,9,.62) 48%,rgba(20,28,10,.92) 82%,var(--moss))}
-#hero .t{position:absolute;left:0;right:0;top:calc(505*var(--u));text-shadow:0 1px 10px rgba(0,0,0,.35)}
-#hero .sc{font-size:calc(46*var(--u));margin-bottom:calc(-9*var(--u))}
-#hero h1{font-size:calc(23.5*var(--u));line-height:1.25;text-transform:uppercase;white-space:nowrap}
-#hero .dt{font-size:calc(20*var(--u))}
+#hero .t{position:absolute;z-index:1;left:0;right:0;top:calc(476*var(--u));text-shadow:0 1px 10px rgba(0,0,0,.35)}
+#hero .sd{font-size:calc(17*var(--u))}
+#hero h1{line-height:1}#hero h1 .sc{display:block;font-size:calc(60*var(--u));line-height:1.08}
+#hero .rg{width:calc(104*var(--u));margin:calc(1*var(--u)) auto calc(-5*var(--u))}
+#hero .dt{font-size:calc(19*var(--u));margin-top:calc(9*var(--u))}
+.rg{display:block;overflow:visible;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 #hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(64*var(--u));background:linear-gradient(rgba(47,61,28,0),var(--moss));pointer-events:none}
 #hero .flora{--ln:#d5dfae;--op:.5;width:calc(158*var(--u));bottom:0}
 @keyframes ken{from{transform:scale(1.09)}to{transform:none}}#hero img{animation:ken 5s ease-out both}.js #hero:not(.go) img{animation-play-state:paused}
@@ -65,7 +67,7 @@ img{display:block;width:100%;height:auto}
 <section id="hero">
  <figure><img src="img/hero.jpg" alt="Cô dâu và chú rể tựa đầu vào nhau dưới tấm voan trắng" width="1200" height="1800"></figure>
  <svg class="flora r dw" viewBox="0 0 260 240" style="left:-3%"><use href="#fl"/></svg><svg class="flora r dw" viewBox="0 0 260 240" style="right:-3%;--tf:scaleX(-1);transform:scaleX(-1)"><use href="#fl2"/></svg>
- <div class="t"><p class="sc r wr" style="--d:.7s">Save our date</p><h1 class="r ch" style="--d:1.2s">Phương Nhung &amp; Đức Thịnh</h1><p class="dt r up" style="--d:1.6s">23.01.2027</p></div>
+ <div class="t"><p class="sd r up" style="--d:.5s">Save our date</p><h1><span class="sc r wr" style="--d:.8s">Phương Nhung</span><svg class="rg r" style="--d:1.9s" viewBox="0 0 130 34" role="img" aria-label="và"><g stroke-width="1.05"><ellipse cx="59" cy="15.500" rx="11.500" ry="10" transform="rotate(-24 59 15.500)"/><ellipse cx="59.800" cy="16.600" rx="8.900" ry="7.300" transform="rotate(-24 59.800 16.600)"/><path d="M61.200 20.600C60.300 13.800 65.200 9.200 71.500 10.200C78.400 11.300 82.600 17.400 81 23.200C79.500 28.600 73.200 30.400 67.700 27.900C63.900 26.200 61.700 23.700 61.200 20.600"/><path d="M63.900 20.100C63.400 15.400 66.900 12.300 71.200 13.100C76 14 79.100 18.300 78.100 22.400C77.100 26.200 72.600 27.300 68.700 25.500C65.900 24.200 64.200 22.400 63.900 20.100"/></g><path stroke-width=".8" d="M46.500 17.500C40 21.500 33 20.500 29.500 17.200C26.800 14.600 30.200 12.600 31.300 15.300C32.600 18.700 22 20.500 6 18M83.300 21.500C89.500 24 96.500 22 99.800 18.200C102.200 15.400 98.600 13.800 97.800 16.600C97 20 108 20.800 124 17"/></svg><span class="sc r wr" style="--d:1.9s">Đức Thịnh</span></h1><p class="dt r up" style="--d:3s">23.01.2027</p></div>
 </section>
 
 <style>
@@ -74,8 +76,8 @@ img{display:block;width:100%;height:auto}
 #two>p{font-size:calc(16.5*var(--u));line-height:1.45}
 #two figure{position:relative;width:calc(300*var(--u));margin:calc(36*var(--u)) auto 0;border-radius:calc(16*var(--u));overflow:hidden}
 #two figure::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(30,40,14,.86))}
-#two figcaption{position:absolute;z-index:1;inset:auto 0 calc(22*var(--u));font-size:calc(23*var(--u));line-height:1.3;text-transform:uppercase}
-#two .sc{display:block;font-size:calc(40*var(--u));margin-bottom:calc(-6*var(--u))}
+#two figcaption{position:absolute;z-index:1;inset:auto 0 calc(22*var(--u));font-size:calc(16.5*var(--u));line-height:1.3}
+#two .sc{display:block;font-size:calc(37.5*var(--u));margin-top:calc(-1*var(--u))}
 #two .flora{--ln:#d5dfae;--op:.5;width:calc(176*var(--u))}
 </style>
 <section id="two">
@@ -83,13 +85,13 @@ img{display:block;width:100%;height:auto}
  <svg class="flora r dw" viewBox="0 0 260 240" style="left:-6%;bottom:0"><use href="#fl"/></svg>
  <h2 class="r ch">WHEN TWO HEARTS<br>BEAT AS ONE</h2><i class="bar r" style="--d:.3s"></i>
  <p class="r up" style="--d:.5s">They create a soul strong<br>enough to last forever</p>
- <figure class="r zm"><img loading="lazy" src="img/bride.jpg" alt="Cô dâu Phương Nhung cầm hoa, cười rạng rỡ" width="1000" height="1330"><figcaption><span class="sc r wr" style="--d:.6s">Cô dâu</span><span class="r ch" style="--d:1s">Trần Phương Nhung</span></figcaption></figure>
- <figure class="r zm"><img loading="lazy" src="img/groom.jpg" alt="Chú rể Đức Thịnh mặc vest đen trong vườn" width="1000" height="1337"><figcaption><span class="sc r wr" style="--d:.6s">Chú rể</span><span class="r ch" style="--d:1s">Phạm Quý Đức Thịnh</span></figcaption></figure>
+ <figure class="r zm"><img loading="lazy" src="img/bride.jpg" alt="Cô dâu Phương Nhung cầm hoa, cười rạng rỡ" width="1000" height="1330"><figcaption><span class="r" style="--d:.5s">Cô dâu</span><span class="sc r wr" style="--d:.8s">Trần Phương Nhung</span></figcaption></figure>
+ <figure class="r zm"><img loading="lazy" src="img/groom.jpg" alt="Chú rể Đức Thịnh mặc vest đen trong vườn" width="1000" height="1337"><figcaption><span class="r" style="--d:.5s">Chú rể</span><span class="sc r wr" style="--d:.8s">Phạm Quý Đức Thịnh</span></figcaption></figure>
 </section>
 
 <style>
 #inv{padding:calc(42*var(--u)) calc(16*var(--u)) calc(212*var(--u));overflow:hidden}
-.fam{display:grid;grid-template-columns:1fr 1fr;color:#4a4f3e;font-size:calc(14*var(--u));line-height:1.7}.fam b{font-weight:500;color:var(--ink)}
+.fam{display:grid;grid-template-columns:1fr 1fr;margin:0 calc(-10*var(--u));font-size:calc(14*var(--u));line-height:1.65;white-space:nowrap}.fam b{font-weight:400;font-size:calc(13.500*var(--u));text-transform:uppercase}
 #mono{width:calc(196*var(--u));margin:calc(20*var(--u)) auto calc(18*var(--u));display:block}
 #mono .lv{fill:#34431a;fill-opacity:.09;stroke-width:.85}#mono .tu{stroke:#a38b4f}
 #mono .st,#mono .sl{stroke-dasharray:1.01}
@@ -98,8 +100,8 @@ img{display:block;width:100%;height:auto}
 .js #mono .lv,.js #mono .tu,.js #mono .mt{opacity:0;transition:opacity 1s ease calc(.5s + var(--k,0)*.22s)}.js #mono .tu{transition-delay:2.3s}.js #mono .mt{transition:opacity 1.5s ease calc(1.3s + var(--k,0)*.15s)}
 .js #mono.in .st,.js #mono.in .sl{stroke-dashoffset:0}.js #mono.in .lv,.js #mono.in .tu,.js #mono.in .mt{opacity:1}
 #inv .in1{font-size:calc(17*var(--u));line-height:1.5}
-#inv .nm{font-size:calc(29*var(--u));line-height:1.3;text-transform:uppercase;white-space:nowrap}
-#inv .and{font-size:calc(34*var(--u));color:#7f8a62;margin:calc(-4*var(--u)) 0}
+#inv .nm{font-size:calc(48*var(--u));line-height:1.15;color:#2f3d1c}
+#inv .rg{width:calc(128*var(--u));margin:calc(8*var(--u)) auto calc(4*var(--u));color:#55663a}
 .date{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:calc(16*var(--u));margin:calc(20*var(--u)) 0 calc(16*var(--u));font-size:calc(15*var(--u))}
 .date b{font-weight:400;font-size:calc(33*var(--u));line-height:1.22;padding:0 calc(16*var(--u));position:relative}
 .date b::before,.date b::after{content:"";position:absolute;top:33%;height:34%;width:1px;background:var(--ink);left:0}.date b::after{left:auto;right:0}
@@ -108,15 +110,15 @@ img{display:block;width:100%;height:auto}
 #inv .dir{display:inline-block;margin:calc(14*var(--u)) 0 calc(8*var(--u));padding:calc(8*var(--u)) calc(14*var(--u));color:var(--ink);font-size:calc(19*var(--u));text-decoration:none}
 #inv .dir:hover{text-decoration:underline;text-underline-offset:.25em}
 #inv .btn{padding:calc(11*var(--u)) calc(28*var(--u));font-size:calc(15*var(--u))}
-#inv .flora{--ln:#7f9058;--pf:#f4f6ec;--op:.95;width:calc(214*var(--u));bottom:0}
+#inv .flora{--ln:#7f9058;--pf:#f3f5e9;--op:1;width:calc(214*var(--u));bottom:0}
 </style>
 <section id="inv">
- <div class="fam"><p class="r lf"><b>NHÀ GÁI</b><br>Ông Trần Vĩnh Phú<br>Bà Trịnh Phương Duyên<br>Hải Phòng</p><p class="r rt"><b>NHÀ TRAI</b><br>Ông Phạm Quý Hưng<br>Bà Vũ Thị Thanh Trà<br>Hải Phòng</p></div>
+ <div class="fam"><p class="r lf">Nhà Gái<br>Ông <b>Trần Vĩnh Phú</b><br>Bà <b>Trịnh Phương Duyên</b><br>Hải Phòng</p><p class="r rt">Nhà Trai<br>Ông <b>Phạm Quý Hưng</b><br>Bà <b>Vũ Thị Thanh Trà</b><br>Hải Phòng</p></div>
  <svg id="mono" class="r" viewBox="0 20 260 226" role="img" aria-label="Logo N và T trong vòng hoa tulip">
   <g fill="none" stroke="#34431a" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"><g><path class="st" pathLength="1" d="M90.7 238.1Q104.1 238.0 110.6 237.4Q117.0 236.9 123.2 235.8Q129.3 234.8 135.1 233.3Q141.0 231.8 146.5 229.9Q152.1 228.0 157.4 225.8Q162.6 223.6 167.7 221.0Q172.7 218.5 177.5 215.6Q182.3 212.7 186.8 209.5Q191.4 206.2 195.5 202.4Q199.6 198.7 203.3 194.5Q206.9 190.3 210.0 185.7Q213.2 181.1 215.8 176.1Q218.4 171.2 220.4 166.0Q222.4 160.8 223.7 155.5Q225.1 150.1 225.9 144.6Q226.6 139.1 226.8 133.6Q226.9 128.0 226.3 122.6Q225.8 117.1 224.6 111.7Q223.5 106.3 221.7 101.1Q219.9 95.9 217.6 91.0Q215.2 86.0 212.3 81.4Q209.4 76.8 206.0 72.5Q202.5 68.3 198.7 64.5Q194.8 60.7 190.5 57.4Q186.2 54.1 181.6 51.4L177.0 48.6"/><path class="lv" style="--k:0" d="M154.2 227.1C159.9 235.9 172.9 240.2 184.8 236.6C175.8 228.6 163.2 225.1 154.2 227.1M154.2 227.1Q167.6 232.5 179.3 234.9"/><path class="lv" style="--k:1" d="M172.9 218.4C169.8 210.1 173.3 199.1 181.7 192.9C182.7 202.9 178.8 213.3 172.9 218.4M172.9 218.4Q175.9 206.6 180.2 197.4"/><path class="lv" style="--k:2" d="M194.3 203.5C203.1 210.2 217.7 209.9 228.3 202.0C216.5 197.2 202.6 198.2 194.3 203.5M194.3 203.5Q209.7 204.1 222.2 202.3"/><path class="lv" style="--k:3" d="M211.3 183.8C205.3 177.9 203.9 166.8 208.7 157.9C213.6 166.3 214.4 177.0 211.3 183.8M211.3 183.8Q209.2 172.3 209.2 162.6"/><path class="lv" style="--k:4" d="M223.9 154.8C233.6 155.5 244.3 148.3 248.3 137.4C237.3 139.5 227.5 146.9 223.9 154.8M223.9 154.8Q235.6 147.9 243.9 140.5"/><path class="lv" style="--k:5" d="M226.8 129.2C219.8 127.7 213.7 120.5 213.0 112.0C220.4 115.7 225.9 122.9 226.8 129.2M226.8 129.2Q220.0 122.0 215.5 115.1"/><path class="lv" style="--k:6" d="M220.8 98.4C227.6 94.6 231.6 85.1 229.4 76.0C223.0 82.3 219.7 91.5 220.8 98.4M220.8 98.4Q225.5 88.6 227.9 80.0"/><path class="lv" style="--k:7" d="M208.7 75.9C204.4 78.3 198.1 77.2 194.0 73.0C199.4 71.7 205.4 73.1 208.7 75.9M208.7 75.9Q202.0 75.2 196.6 73.6"/><path class="tu" d="M177.0 48.6C170.7 58.4 157.0 54.7 147.7 44.8C151.6 43.5 154.9 43.4 158.1 44.7M177.0 48.6C181.2 37.7 170.1 28.8 156.6 27.2C157.9 31.1 159.8 33.9 162.8 35.6M177.0 48.6C167.4 52.2 155.0 45.9 149.1 34.4C161.8 32.4 174.2 38.7 177.0 48.6"/></g><g transform="matrix(-1 0 0 1 260 0)"><path class="st" pathLength="1" d="M90.7 238.1Q104.1 238.0 110.6 237.4Q117.0 236.9 123.2 235.8Q129.3 234.8 135.1 233.3Q141.0 231.8 146.5 229.9Q152.1 228.0 157.4 225.8Q162.6 223.6 167.7 221.0Q172.7 218.5 177.5 215.6Q182.3 212.7 186.8 209.5Q191.4 206.2 195.5 202.4Q199.6 198.7 203.3 194.5Q206.9 190.3 210.0 185.7Q213.2 181.1 215.8 176.1Q218.4 171.2 220.4 166.0Q222.4 160.8 223.7 155.5Q225.1 150.1 225.9 144.6Q226.6 139.1 226.8 133.6Q226.9 128.0 226.3 122.6Q225.8 117.1 224.6 111.7Q223.5 106.3 221.7 101.1Q219.9 95.9 217.6 91.0Q215.2 86.0 212.3 81.4Q209.4 76.8 206.0 72.5Q202.5 68.3 198.7 64.5Q194.8 60.7 190.5 57.4Q186.2 54.1 181.6 51.4L177.0 48.6"/><path class="lv" style="--k:0" d="M154.2 227.1C159.9 235.9 172.9 240.2 184.8 236.6C175.8 228.6 163.2 225.1 154.2 227.1M154.2 227.1Q167.6 232.5 179.3 234.9"/><path class="lv" style="--k:1" d="M172.9 218.4C169.8 210.1 173.3 199.1 181.7 192.9C182.7 202.9 178.8 213.3 172.9 218.4M172.9 218.4Q175.9 206.6 180.2 197.4"/><path class="lv" style="--k:2" d="M194.3 203.5C203.1 210.2 217.7 209.9 228.3 202.0C216.5 197.2 202.6 198.2 194.3 203.5M194.3 203.5Q209.7 204.1 222.2 202.3"/><path class="lv" style="--k:3" d="M211.3 183.8C205.3 177.9 203.9 166.8 208.7 157.9C213.6 166.3 214.4 177.0 211.3 183.8M211.3 183.8Q209.2 172.3 209.2 162.6"/><path class="lv" style="--k:4" d="M223.9 154.8C233.6 155.5 244.3 148.3 248.3 137.4C237.3 139.5 227.5 146.9 223.9 154.8M223.9 154.8Q235.6 147.9 243.9 140.5"/><path class="lv" style="--k:5" d="M226.8 129.2C219.8 127.7 213.7 120.5 213.0 112.0C220.4 115.7 225.9 122.9 226.8 129.2M226.8 129.2Q220.0 122.0 215.5 115.1"/><path class="lv" style="--k:6" d="M220.8 98.4C227.6 94.6 231.6 85.1 229.4 76.0C223.0 82.3 219.7 91.5 220.8 98.4M220.8 98.4Q225.5 88.6 227.9 80.0"/><path class="lv" style="--k:7" d="M208.7 75.9C204.4 78.3 198.1 77.2 194.0 73.0C199.4 71.7 205.4 73.1 208.7 75.9M208.7 75.9Q202.0 75.2 196.6 73.6"/><path class="tu" d="M177.0 48.6C170.7 58.4 157.0 54.7 147.7 44.8C151.6 43.5 154.9 43.4 158.1 44.7M177.0 48.6C181.2 37.7 170.1 28.8 156.6 27.2C157.9 31.1 159.8 33.9 162.8 35.6M177.0 48.6C167.4 52.2 155.0 45.9 149.1 34.4C161.8 32.4 174.2 38.7 177.0 48.6"/></g></g>
   <path class="mt" fill="#34431a" d="M76.4 133.4V92.9L78.2 93V133.4Q78.2 137.6 79.5 139.2Q80.9 140.9 84.3 140.9Q84.6 140.9 84.6 141.4Q84.6 141.9 84.3 141.9Q82.8 141.9 81.1 141.8Q79.5 141.7 77.4 141.7Q75.5 141.7 73.7 141.8Q71.9 141.9 70.3 141.9Q70.1 141.9 70.1 141.4Q70.1 140.9 70.3 140.9Q73.8 140.9 75.1 139.2Q76.4 137.6 76.4 133.4ZM117.3 142.8Q117.3 142.9 116.9 143Q116.5 143 116.3 142.9L79.5 97.7Q76.8 94.3 74.6 93.2Q72.5 92 70.5 92Q70.3 92 70.3 91.5Q70.3 91 70.5 91Q71.9 91 73.3 91.1Q74.8 91.2 76 91.2Q77.1 91.2 78.1 91.1Q79.1 91 79.6 91Q80.7 91 81.1 91.9Q81.5 92.9 83.4 95.2L116.7 136.6ZM117.3 99.5V142.8L115.5 140.3V99.5Q115.5 95.4 114.2 93.7Q112.9 92 109.5 92Q109.3 92 109.3 91.5Q109.3 91 109.5 91Q111.1 91 112.8 91.1Q114.5 91.2 116.5 91.2Q118.4 91.2 120.2 91.1Q122.1 91 123.7 91Q123.9 91 123.9 91.5Q123.9 92 123.7 92Q120.2 92 118.7 93.7Q117.3 95.4 117.3 99.5Z"/><path class="mt" style="--k:3" fill="#34431a" d="M152.1 120.7Q147.1 120.7 144.9 123Q142.6 125.4 141.7 131.6Q141.7 131.7 141.3 131.7Q140.8 131.7 140.8 131.6Q140.9 130.6 141.1 128.8Q141.3 126.9 141.5 124.8Q141.7 122.7 141.8 120.8Q141.9 118.8 141.9 117.6Q141.9 117.2 142.4 117.2Q142.8 117.2 142.8 117.6Q142.8 118.4 143.6 118.7Q144.4 119.1 145.3 119.2Q146.3 119.3 147.1 119.3Q153.9 119.5 163 119.5Q168.7 119.5 172 119.4Q175.3 119.3 178.4 119.3Q181 119.3 182.5 118.9Q184 118.6 184.3 117.3Q184.4 117 184.8 117Q185.2 117 185.2 117.3Q185.1 118.5 185 120.5Q184.8 122.5 184.7 124.7Q184.7 126.9 184.6 128.7Q184.5 130.6 184.5 131.6Q184.5 131.7 184 131.7Q183.6 131.7 183.6 131.6Q183.6 125.4 181.5 123Q179.4 120.7 173.9 120.7Q170.2 120.7 168.3 120.9Q166.5 121.2 165.9 122.3Q165.3 123.4 165.3 125.9V162.6Q165.3 164.9 165.8 166.1Q166.4 167.3 168.1 167.6Q169.8 168 173.3 168Q173.5 168 173.5 168.5Q173.5 169 173.3 169Q171.2 169 168.6 168.9Q166.1 168.8 163 168.8Q160.2 168.8 157.6 168.9Q155 169 152.9 169Q152.7 169 152.7 168.5Q152.7 168 152.9 168Q156.3 168 158 167.6Q159.8 167.3 160.4 166.1Q161 164.9 161 162.6V125.7Q161 123.2 160.3 122.1Q159.7 121.1 157.8 120.9Q155.9 120.7 152.1 120.7Z"/><path class="sl" pathLength="1" d="M157 83L103 177" fill="none" stroke="#a38b4f" stroke-width=".9"/></svg>
  <p class="in1 r up">Kính mời tham dự<br>tiệc thân mật của chúng tôi</p><i class="bar r"></i>
- <p class="nm r ch">Trần Phương Nhung</p><p class="sc and r wr" style="--d:.3s">and</p><p class="nm r ch" style="--d:.5s">Phạm Quý Đức Thịnh</p>
+ <p class="nm sc r wr">Trần Phương Nhung</p><svg class="rg r" style="--d:.9s" viewBox="0 0 130 34" role="img" aria-label="và"><g stroke-width="1.05"><ellipse cx="59" cy="15.500" rx="11.500" ry="10" transform="rotate(-24 59 15.500)"/><ellipse cx="59.800" cy="16.600" rx="8.900" ry="7.300" transform="rotate(-24 59.800 16.600)"/><path d="M61.200 20.600C60.300 13.800 65.200 9.200 71.500 10.200C78.400 11.300 82.600 17.400 81 23.200C79.500 28.600 73.200 30.400 67.700 27.900C63.900 26.200 61.700 23.700 61.200 20.600"/><path d="M63.900 20.100C63.400 15.400 66.900 12.300 71.200 13.100C76 14 79.100 18.300 78.100 22.400C77.100 26.200 72.600 27.300 68.700 25.500C65.900 24.200 64.200 22.400 63.900 20.100"/></g><path stroke-width=".8" d="M46.500 17.500C40 21.500 33 20.500 29.500 17.200C26.800 14.600 30.200 12.600 31.300 15.300C32.600 18.700 22 20.500 6 18M83.300 21.500C89.500 24 96.500 22 99.800 18.200C102.200 15.400 98.600 13.800 97.800 16.600C97 20 108 20.800 124 17"/></svg><p class="nm sc r wr" style="--d:.7s">Phạm Quý Đức Thịnh</p>
  <div class="date"><span class="r lf" style="--d:.5s">11 GIỜ 00</span><b class="r" style="--d:.2s">23<br>01<br>27</b><span class="r rt" style="--d:.5s">THỨ BẢY</span></div>
  <p class="r up" style="font-style:italic">(Tức ngày 16 tháng 12 năm Bính Ngọ)</p>
  <p class="r up" style="margin-top:1.2em;font-size:calc(16*var(--u))">Địa điểm</p>
@@ -129,11 +131,11 @@ img{display:block;width:100%;height:auto}
 
 <style>
 #just{overflow:hidden}#just img{aspect-ratio:400/440;object-fit:cover}
-#just p{position:absolute;right:calc(22*var(--u));top:calc(16*var(--u));color:#fff;text-align:right;font:calc(46*var(--u))/1 Italiana,serif;text-shadow:0 1px 12px rgba(0,0,0,.5)}
-#just .sc{display:block;font-size:calc(50*var(--u));margin:0 calc(26*var(--u)) calc(-16*var(--u)) 0}
+#just p{position:absolute;right:calc(22*var(--u));top:calc(16*var(--u));color:#fff;text-align:right;font-size:calc(38*var(--u));line-height:1;letter-spacing:.02em;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+#just .sc{display:block;font-size:calc(66*var(--u));letter-spacing:0;margin:0 calc(40*var(--u)) calc(-14*var(--u)) 0}
 #cal{padding:calc(40*var(--u)) calc(30*var(--u)) calc(44*var(--u))}
-#cal .y{font:calc(92*var(--u))/1 'Bodoni Moda',Didot,serif;font-variant-numeric:lining-nums;background:linear-gradient(#5d7a35,#1c2610);-webkit-background-clip:text;background-clip:text;color:transparent}
-#cal .m{font-size:calc(58*var(--u));margin-top:calc(-24*var(--u));color:#33402a}
+#cal .y{font-size:calc(82*var(--u));line-height:1.1;font-variant-numeric:lining-nums;background:linear-gradient(#5d7a35,#1c2610);-webkit-background-clip:text;background-clip:text;color:transparent}
+#cal .m{font-size:calc(64*var(--u));margin-top:calc(-25*var(--u));color:#33402a}
 #grid{display:grid;grid-template-columns:repeat(7,1fr);margin:calc(26*var(--u)) 0 calc(34*var(--u));font-size:calc(14.5*var(--u));color:#4b503f}
 #grid>*{height:calc(33*var(--u));display:grid;place-items:center;position:relative}#grid b{font-weight:400;font-size:calc(13*var(--u))}
 #grid .d svg{position:absolute;width:calc(42*var(--u));fill:none;stroke:#8c2f2f;stroke-width:1.2;animation:beat 1.6s ease-in-out infinite}
@@ -153,7 +155,7 @@ img{display:block;width:100%;height:auto}
 <style>
 #tl{color:#fff;overflow:hidden;background:#0c120a;height:calc(872*var(--u))}#tl>img{position:absolute;left:0;bottom:0;height:calc(600*var(--u));object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 46%);mask:linear-gradient(transparent,#000 46%)}
 #tl .in0{position:absolute;inset:0;padding-top:calc(40*var(--u));background:linear-gradient(transparent 60%,rgba(8,12,6,.0))}
-#tl h2{font-size:calc(58*var(--u));margin-bottom:calc(26*var(--u))}
+#tl h2{font-size:calc(66*var(--u));margin-bottom:calc(16*var(--u))}
 #tl .it{display:grid;grid-template-columns:calc(56*var(--u)) calc(74*var(--u)) 1fr;gap:calc(12*var(--u));align-items:center;text-align:left;padding:0 calc(20*var(--u)) 0 calc(48*var(--u));height:calc(93*var(--u));text-shadow:0 1px 8px rgba(0,0,0,.6)}
 #tl svg{width:100%;fill:none;stroke:#fff;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 #tl i{height:1.5px;background:#fff;transform-origin:0 50%}.js #tl i.r{transform:scaleX(0)}.js #tl i.in{transform:none}
@@ -163,7 +165,7 @@ img{display:block;width:100%;height:auto}
 #sp .row div{height:calc(230*var(--u));margin-top:calc(26*var(--u));background:url(img/manh1.jpg) center/cover;box-shadow:0 calc(8*var(--u)) calc(20*var(--u)) rgba(20,28,10,.32)}
 #sp .row div:nth-child(2){height:calc(282*var(--u));margin-top:0;background-image:url(img/manh2.jpg);z-index:1}
 #sp .row div:nth-child(3){background-image:url(img/manh3.jpg)}
-#sp h2{font-size:calc(46*var(--u));color:#4a5636;margin:calc(44*var(--u)) 0 0}
+#sp h2{font-size:calc(62*var(--u));color:#4a5636;margin:calc(44*var(--u)) 0 0}
 </style>
 <section id="tl"><img loading="lazy" src="img/timeline.jpg" alt="Chú rể xoay cô dâu trong điệu nhảy trên bãi cỏ" width="1200" height="1800">
  <div class="in0"><h2 class="sc r wr">Timeline</h2>
@@ -188,18 +190,18 @@ img{display:block;width:100%;height:auto}
 #th button{flex:0 0 calc((100% - 24*var(--u))/5);height:calc(74*var(--u));padding:0;border:0;cursor:pointer;opacity:.55;transition:opacity .3s;background:none}#th button[aria-current=true]{opacity:1}#th img{width:100%;height:100%;object-fit:cover}
 #rsvp{padding:calc(46*var(--u)) calc(26*var(--u)) calc(38*var(--u))}
 #rsvp p{font-size:calc(15.5*var(--u));margin-bottom:calc(18*var(--u))}
-#rsvp input,#rsvp select,#rsvp textarea{display:block;width:100%;border:1px solid #6b7158;border-radius:24px;background:#fff;color:var(--ink);font:16px/1.4 Lora,serif;padding:9px 18px;margin-bottom:calc(9*var(--u));min-height:44px}
+#rsvp input,#rsvp select,#rsvp textarea{display:block;width:100%;border:1px solid #6b7158;border-radius:24px;background-color:rgba(255,255,255,.55);color:var(--ink);font:16px/1.4 Lora,serif;padding:9px 18px;margin-bottom:calc(9*var(--u));min-height:44px}
 #rsvp textarea{border-radius:20px;height:calc(100*var(--u));resize:vertical}
-#rsvp select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%233b4a1d'/%3E%3C/svg%3E") calc(100% - 18px) 50%/9px no-repeat}
+#rsvp select{appearance:none;background:rgba(255,255,255,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%233b4a1d'/%3E%3C/svg%3E") calc(100% - 18px) 50%/9px no-repeat}
 #rsvp ::placeholder{color:#6b7060;opacity:1}
 #rsvp .btn{display:block;width:100%;min-height:46px;font-size:calc(17*var(--u));margin-top:calc(9*var(--u))}
 #rsvp .btn[hidden]{display:none}
 #er{margin:12px 0 0!important;color:#8c2f2f}#er[hidden]{display:none}
-#send{background:#fff!important;color:var(--ink)!important;border:1px solid #6b7158!important}
+#send{background:rgba(255,255,255,.55)!important;color:var(--ink)!important;border:1px solid #6b7158!important}
 .dots i{display:inline-block;width:7px;height:7px;margin:0 3px;border-radius:50%;background:var(--ink);animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{50%{transform:translateY(-6px)}}
-#end{background:#fff;padding-bottom:calc(76*var(--u))}#end div{position:relative;overflow:hidden}#end img{aspect-ratio:400/287;object-fit:cover}
+#end{padding-bottom:calc(76*var(--u))}#end div{position:relative;overflow:hidden}#end img{aspect-ratio:400/287;object-fit:cover}
 #end p{position:absolute;color:#fff;text-align:left;text-shadow:0 1px 10px rgba(0,0,0,.6)}
-#end .sc{left:60%;top:12%;font-size:calc(38*var(--u))}#end .l{left:64%;top:33%;font-size:calc(14*var(--u));line-height:1.55}
+#end .sc{left:60%;top:9%;font-size:calc(50*var(--u))}#end .l{left:64%;top:33%;font-size:calc(14*var(--u));line-height:1.55}
 </style>
 <section id="al"><div class="w"><div id="rail" tabindex="0" aria-label="Album ảnh"></div>
  <button class="ar" id="pv" style="left:0" aria-label="Ảnh trước"><svg viewBox="0 0 20 24"><path d="M14 3L5 12l9 9"/></svg></button><button class="ar" id="nx" style="right:0" aria-label="Ảnh sau"><svg viewBox="0 0 20 24"><path d="M6 3l9 9-9 9"/></svg></button></div>
@@ -222,7 +224,7 @@ dialog{border:0;padding:0;background:#fff;color:var(--ink);width:min(94vw,430px)
 dialog::backdrop{background:rgba(20,22,14,.58)}dialog[open]{animation:pop .5s ease-out}dialog[open]::backdrop{animation:fd .5s}@keyframes pop{from{opacity:0;transform:translateY(28px)}}@keyframes fd{from{opacity:0}}
 .x{position:absolute;z-index:2;top:4px;right:4px;width:44px;height:44px;border:0;background:none;color:#fff;font:26px/1 Lora,serif;cursor:pointer;text-shadow:0 0 6px rgba(0,0,0,.8)}
 #ty{background:var(--moss2);color:#fff}#ty .n{position:absolute;right:calc(30*var(--u));top:calc(46*var(--u));font-size:calc(32*var(--u));line-height:1.15;text-shadow:0 0 10px rgba(0,0,0,.9),0 1px 3px rgba(0,0,0,.8)}
-#ty .b{position:relative;overflow:hidden;text-align:left;padding:calc(18*var(--u)) calc(22*var(--u)) calc(24*var(--u))}#ty .sc{font-size:calc(44*var(--u))}#ty .b p+p{font-size:calc(14.500*var(--u));margin-top:calc(10*var(--u));position:relative}#ty small{display:block;margin-top:10px;font-size:13px;color:#dfe6c4}
+#ty .b{position:relative;overflow:hidden;text-align:left;padding:calc(18*var(--u)) calc(22*var(--u)) calc(24*var(--u))}#ty .sc{font-size:calc(54*var(--u))}#ty .b p+p{font-size:calc(14.500*var(--u));margin-top:calc(10*var(--u));position:relative}#ty small{display:block;margin-top:10px;font-size:13px;color:#dfe6c4}
 #ty .flora{--ln:#c9d49a;--op:.4;width:calc(150*var(--u));right:-3%;bottom:0;--tf:scaleX(-1);transform:scaleX(-1)}
 #gf .g{display:grid;grid-template-columns:1fr 1fr;gap:calc(14*var(--u));padding:calc(20*var(--u))}#gf .g div{border:1px solid #6b7158;border-radius:16px;padding:calc(14*var(--u)) calc(10*var(--u));font-size:max(13px,calc(13.500*var(--u)))}#gf .g img{width:84%;margin:0 auto calc(10*var(--u));image-rendering:pixelated}
 #lb{background:none;box-shadow:none;width:auto;max-width:94vw;overflow:visible}#lb img{width:auto;max-width:94vw;max-height:82vh}
