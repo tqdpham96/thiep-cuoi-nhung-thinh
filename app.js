@@ -64,10 +64,23 @@ else{
     root.classList.add('lock');scrollTo(0,0);
     const pic=hero.querySelector('img');
     Promise.race([Promise.all([document.fonts?.ready,pic.decode?.().catch(()=>{})]),new Promise(k=>setTimeout(k,4000))]).then(()=>cover.querySelectorAll(FX).forEach(show));
-    // chạm vào nút hay bất cứ đâu trên bìa: đai giấy trượt lên khỏi thiệp, rồi hai cánh bìa mở ra
-    const duoBia=veDoi(cover.querySelector('.band'),{cao:.60,san:27,day:2.3});duoBia.play();
-    cover.onclick=()=>{cover.onclick=null;play();$('open').blur();cover.classList.add('go');
-      setTimeout(()=>{cover.classList.add('open');root.classList.remove('lock');setTimeout(start,450);setTimeout(()=>{duoBia.pause();doi.delete(duoBia);cover.remove()},1900)},850)};
+    // ô cửa vòm khoét trên giấy bìa: đo chỗ trống trong cột chữ, cắt giấy đúng chỗ đó và thu ảnh mở đầu vào vừa khung
+    const cua=cover.querySelector('.cua'),to=cover.querySelector('.to'),fig=hero.querySelector('figure');hero.classList.add('cho');
+    let den;const do_=()=>{const r=cua.getBoundingClientRect(),W=innerWidth,H=innerHeight,w=r.width,h=r.height+cover.querySelector('.band').offsetHeight*.4,x=r.left,y=r.top,R=w/2,s=(k,v)=>cover.style.setProperty(k,v);
+      s('--x',x+'px');s('--y',y+'px');s('--w',w+'px');s('--h',h+'px');
+      to.style.clipPath=`path(evenodd,"M0 0H${W}V${H}H0ZM${x} ${y+h}V${y+R}A${R} ${R} 0 0 1 ${x+w} ${y+R}V${y+h}Z")`;
+      // hai gương mặt nằm quanh điểm (.56, .37) của ảnh gốc 2:3
+      const f=fig.getBoundingClientRect(),iw=Math.max(f.width,f.height/1.5),ih=iw*1.5,px=(f.width-iw)*.5+iw*.56,py=(f.height-ih)*.34+ih*.37,k=Math.max(w*1.2/f.width,h*1.13/f.height),cx=x+w/2-f.left,cy=y+r.height*.5-f.top;
+      const giu=(v,a,b)=>Math.min(a,Math.max(b,v)),tx=giu(cx-px*k,x-f.left,x+w-f.left-f.width*k),ty=giu(cy-py*k,y-f.top,y+h-f.top-f.height*k);
+      hero.style.setProperty('--thu',`translate(${tx}px,${ty}px) scale(${k})`);den={tx,ty,k,K:Math.max(W/w,H/h)*1.6}};
+    do_();const ro=window.ResizeObserver?new ResizeObserver(do_):null;ro?.observe(cua);ro?.observe(cover);
+    // ô cửa và ảnh cùng phóng lên như ống kính tiến tới; ảnh dừng êm ở cỡ thật, còn ô cửa đi tiếp ra ngoài màn hình
+    const vao=()=>{const {tx,ty,k,K}=den,n=48,A=[],B=[];for(let i=0;i<=n;i++){const t=i/n,e=t*t*(3-2*t),S=K**e,z=k*S,q=i<n?z/(1+z**10)**.1:1,m=(1-q)/(1-k);A.push({transform:`scale(${S})`});B.push({transform:`translate(${tx*m}px,${ty*m}px) scale(${q})`})}
+      const o={duration:2000,easing:'linear',fill:'forwards'};cover.querySelector('.lop').animate(A,o);const b=hero.querySelector('img').animate(B,o);b.onfinish=()=>b.cancel()};
+    // chạm vào nút hay bất cứ đâu trên bìa: đai giấy tuột xuống, rồi khách đi xuyên qua ô cửa vào trong ảnh
+    const duoBia=veDoi(cover.querySelector('.band'),{net:'#3f521f',vua:.81,san:.125,day:2.4});duoBia.play();
+    cover.onclick=()=>{cover.onclick=null;ro?.disconnect();play();$('open').blur();cover.classList.add('go');
+      setTimeout(()=>{cover.classList.add('open');vao();hero.classList.remove('cho');setTimeout(()=>{root.classList.remove('lock');start()},1050);setTimeout(()=>{duoBia.pause();doi.delete(duoBia);cover.remove()},2100)},600)};
   }
 }
 // chiều cao trang ảnh, để giấy bắt đầu phủ đúng lúc khách xem hết ảnh

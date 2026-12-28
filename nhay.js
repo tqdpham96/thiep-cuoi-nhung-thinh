@@ -178,6 +178,7 @@ function pose(t){const p=nhayT(t),r=1-p,x=X(t),ph=tra(buoc,t);
 
 let T=0,raf=0,last=0;
 function ve(t){const d=min(3,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
- const k=o.cao*w/400;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.translate(w/2-(o.theo?(X(t)-26)*k:0),h-o.san*w/400);g.scale(k,k);g.fillStyle=o.net;pose(t)}
+ // vua: cỡ hình theo chiều cao khung (người cao vừa đai); khung rộng hơn quãng chạy gốc thì kéo dài quãng chạy cho ra hẳn hai mép
+ const k=o.vua?o.vua*h/215:o.cao*w/400,them=o.vua?(X(t)-26)*max(0,w/k/660-1)*k:0;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);g.translate(w/2+them-(o.theo?(X(t)-26)*k:0),o.vua?h*(1-o.san):h-o.san*w/400);g.scale(k,k);g.fillStyle=o.net;pose(t)}
 const tick=x=>{T=(T+min(.05,(x-(last||x))/1000)*(api.toc||1))%(L+.5);last=x;ve(min(T,L));raf=requestAnimationFrame(tick)};
 const api={play(){if(!raf){last=0;raf=requestAnimationFrame(tick)}},pause(){cancelAnimationFrame(raf);raf=0},seek(t){api.pause();T=t;ve(t)},get t(){return T},dai:L,X,toc:1};return api}
