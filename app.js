@@ -43,6 +43,9 @@ mu.onclick=()=>{if(au.paused)play();else{want=false;au.pause()}};
 au.onplay=au.onpause=()=>{const on=!au.paused;mu.classList.toggle('on',on);mu.setAttribute('aria-pressed',on)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(want)play()});
 
+// ----- cô dâu chú rể trên đai giấy và ở phần kết (vẽ trong nhay.js) -----
+const doi=new Set(),veDoi=(e,o)=>{const c=document.createElement('canvas');e.append(c);const d=nhay(c,o);d.thay=true;doi.add(d);return d};
+
 // ----- hiệu ứng -----
 $$('.wr').forEach(e=>{const w=document.createElement('span');w.append(...e.childNodes);e.append(w)});
 const show=e=>e.classList.add('in'),FX='.r,.wr,.dw,.mono,#grid,#tl li',hero=$('hero'),end=$('end');
@@ -61,10 +64,10 @@ else{
     root.classList.add('lock');scrollTo(0,0);
     const pic=hero.querySelector('img');
     Promise.race([Promise.all([document.fonts?.ready,pic.decode?.().catch(()=>{})]),new Promise(k=>setTimeout(k,4000))]).then(()=>cover.querySelectorAll(FX).forEach(show));
-    // chạm mở: hai người lướt đi theo điệu valse, dải lụa bay theo, rồi hai cánh bìa mở ra
-    const duoBia=dance(cover.querySelector('.band')),later=setTimeout;
-    $('open').onclick=()=>{play();$('open').blur();cover.classList.add('go');duoBia.leave();
-      later(()=>{cover.classList.add('open');root.classList.remove('lock');later(start,450);setTimeout(()=>{duoBia.play(false);cover.remove()},1800)},1750)};
+    // chạm vào nút hay bất cứ đâu trên bìa: đai giấy trượt lên khỏi thiệp, rồi hai cánh bìa mở ra
+    const duoBia=veDoi(cover.querySelector('.band'),{cao:.60,san:27,day:2.3});duoBia.play();
+    cover.onclick=()=>{cover.onclick=null;play();$('open').blur();cover.classList.add('go');
+      setTimeout(()=>{cover.classList.add('open');root.classList.remove('lock');setTimeout(start,450);setTimeout(()=>{duoBia.pause();doi.delete(duoBia);cover.remove()},1900)},850)};
   }
 }
 // chiều cao trang ảnh, để giấy bắt đầu phủ đúng lúc khách xem hết ảnh
@@ -76,11 +79,13 @@ addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||root.classList.contains('
 const d=e.deltaMode===1?e.deltaY*33:e.deltaY;if(Math.abs(d)<50)return stop();
 e.preventDefault();if(!id){to=scrollY;t0=performance.now();id=requestAnimationFrame(f)}to=Math.max(0,Math.min(root.scrollHeight-innerHeight,to+Math.sign(d)*Math.min(Math.abs(d),240)*.6))},{passive:false});
 for(const n of['pointerdown','touchstart','keydown'])addEventListener(n,stop,{passive:true})}
-dance(end.querySelector('.stage'),'cross');
+// phần kết: hai người chạy ngang qua trên chữ Thank you, chỉ vẽ khi khách nhìn thấy
+{const s=end.querySelector('.stage'),d=veDoi(s,{net:'#ecd2a2',cao:.72,san:12,day:1.9});
+if(window.IntersectionObserver)new IntersectionObserver(([x])=>{d.thay=x.isIntersecting;d.thay&&!root.classList.contains('dung')?d.play():d.pause()}).observe(s);else d.play()}
 // hai người tiến lại gần nhau theo nhịp cuộn
 {const duo=$('duo');let q=0;
 const f=()=>{q=0;const r=duo.getBoundingClientRect(),v=innerHeight,p=Math.min(1,Math.max(0,(v-r.top)/Math.min(v,r.height*1.15)));if(r.bottom>-200&&r.top<v+300)duo.style.setProperty('--m',((1-p)**2).toFixed(4))};
 addEventListener('scroll',()=>{q||=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}
 // máy đang tắt hiệu ứng (Windows: Animation effects, iPhone: Giảm chuyển động): thiệp vẫn chạy, kèm nút để khách tạm dừng
 {const b=$('mo');b.hidden=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-b.onclick=()=>{const p=root.classList.toggle('dung');b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'Chạy chuyển động':'Tạm dừng chuyển động')}}
+b.onclick=()=>{const p=root.classList.toggle('dung');doi.forEach(d=>p?d.pause():d.thay&&d.play());b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'Chạy chuyển động':'Tạm dừng chuyển động')}}

@@ -1,4 +1,5 @@
 NT Titling: dựng từ Cinzel (Copyright 2020 The Cinzel Project Authors), thêm dấu tiếng Việt và nét vắt TH.
 NT Script: dựng từ Ballet (Copyright 2020 The Ballet Project Authors), tăng độ thanh đậm.
+Pinyon Script (ten.woff2, chỉ giữ chữ tiếng Việt): Copyright 2010 The Pinyon Script Project Authors.
 Lora: Copyright 2011 The Lora Project Authors.
 Tất cả theo SIL Open Font License 1.1: https://openfontlicense.org
