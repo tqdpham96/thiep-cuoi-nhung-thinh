@@ -1,0 +1,72 @@
+const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)], root=document.documentElement;
+const WED=new Date('2027-01-23T11:00:00+07:00'), Y=2027, M=1, D=23;
+const ALBUM=['a2','a1','a3','manh2','a4','bride','groom','a5','a6','a7','a8','a9','a10','a11'];
+// Google Form nhận câu trả lời: link .../formResponse và mã entry của từng câu
+const GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSdAd9jjCc8Yw9JYJjIw4fy_CZ3n7_iDIxzuqAxfbhENHpeIqg/formResponse',ten:'entry.1996515951','loi-nhan':'entry.1555842566','tham-du':'entry.1768482207','so-nguoi':'entry.2003505056','khach-cua':'entry.1642000134'};
+
+// ----- lịch -----
+{const off=(new Date(Y,M-1,1).getDay()+6)%7,n=new Date(Y,M,0).getDate();
+$('grid').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<b>${d}</b>`).join('')+'<i></i>'.repeat(off)+Array.from({length:n},(_,i)=>i+1===D?`<span class="d"><svg viewBox="0 0 40 38"><path d="M20 35C6 25 2 18 3 11 4 3 15 1 20 10 25 1 36 3 37 11c1 7-4 14-17 24Z"/></svg>${D}</span>`:`<span>${i+1}</span>`).join('')}
+
+// ----- đếm ngược -----
+{const p=n=>String(n).padStart(2,'0');
+$('cd').innerHTML=['ngày','giờ','phút','giây'].map(t=>`<div><b class="key"></b><small>${t}</small></div>`).join('');
+const s=[...$('cd').querySelectorAll('b')];
+const tick=()=>{const t=Math.max(0,Math.floor((WED-Date.now())/1000));[Math.floor(t/86400),p(Math.floor(t/3600)%24),p(Math.floor(t/60)%60),p(t%60)].forEach((v,i)=>{if(s[i].textContent!=v)s[i].textContent=v})};tick();setInterval(tick,1000)}
+
+// ----- album -----
+{const rail=$('rail');let cur=0;
+rail.innerHTML=ALBUM.map((n,i)=>`<button type="button" class="${i?'':'on'}" aria-label="Phóng to ảnh ${i+1}"><img src="img/${n}.jpg" alt="Ảnh cưới ${i+1}" loading="lazy"></button>`).join('');
+const k=[...rail.children],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=i=>{i=(i+k.length)%k.length;rail.scrollTo({left:k[i].offsetLeft-(rail.clientWidth-k[i].offsetWidth)/2,behavior:still?'auto':'smooth'})};
+const mark=i=>{cur=i;k.forEach((b,j)=>b.classList.toggle('on',j===i));$('bar').style.setProperty('--p',(i+1)/k.length)};mark(0);
+$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
+rail.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}};
+rail.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(k.length-1,Math.round(rail.scrollLeft/(k[1].offsetLeft-k[0].offsetLeft))));if(i!==cur)mark(i)},{passive:true});
+k.forEach((b,i)=>b.onclick=()=>{if(i!==cur)return go(i);$('lb').querySelector('img').src=b.firstChild.src;$('lb').showModal()})}
+$$('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('.x'))d.close()});
+
+// ----- xác nhận tham dự -----
+{const f=$('f'),so=$('so');
+const sync=()=>{const no=f.elements['tham-du'].value.startsWith('Xin lỗi');so.hidden=so.disabled=no};
+f.addEventListener('change',sync);
+f.onsubmit=async e=>{e.preventDefault();const b=$('send'),t=b.textContent,er=$('er'),d=new FormData(f),p=new URLSearchParams();
+er.hidden=true;b.disabled=true;b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
+for(const k in GF)if(k!=='url'&&d.get(k))p.append(GF[k],d.get(k).replace(/\s*\n\s*/g,' '));
+try{if(!d.get('bo-trong'))await fetch(GF.url,{method:'POST',mode:'no-cors',body:p});f.reset();sync();$('ty').showModal()}catch{er.hidden=false}
+b.disabled=false;b.textContent=t}}
+
+// ----- nhạc: bắt đầu khi khách chạm "Mở thiệp" -----
+const au=$('au'),mu=$('mu');let want=false;
+const play=()=>{want=true;au.play().catch(()=>{})};
+mu.onclick=()=>{if(au.paused)play();else{want=false;au.pause()}};
+au.onplay=au.onpause=()=>{const on=!au.paused;mu.classList.toggle('on',on);mu.setAttribute('aria-pressed',on)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(want)play()});
+
+// ----- hiệu ứng -----
+$$('.wr').forEach(e=>{const w=document.createElement('span');w.append(...e.childNodes);e.append(w)});
+const show=e=>e.classList.add('in'),FX='.r,.wr,.dw,.mono,#grid,#tl li',hero=$('hero'),end=$('end');
+const watch=(els,o)=>{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){show(x.target);io.unobserve(x.target)}}),o);els.forEach(e=>io.observe(e))};
+const start=()=>{hero.classList.add('go');hero.querySelectorAll(FX).forEach(show)};
+if(!('IntersectionObserver' in window)){root.classList.remove('js');root.classList.remove('lock')}
+else{
+  watch($$(FX).filter(e=>!hero.contains(e)&&!end.contains(e)&&!e.closest('#cover')),{threshold:.1,rootMargin:'0px 0px -7% 0px'});
+  // phần kết nằm sẵn dưới tờ giấy: đợi mép giấy nhấc lên mới chạy
+  new IntersectionObserver((s,o)=>{if(s.some(x=>x.isIntersecting||x.boundingClientRect.top<0)){end.querySelectorAll(FX).forEach(show);o.disconnect()}},{rootMargin:'0px 0px -30% 0px'}).observe($('lift'));
+
+  const cover=$('cover'),guest=(new URLSearchParams(location.search).get('khach')||'').normalize('NFC').trim().slice(0,60);
+  if(guest){$('guest').textContent=guest;$('guest').hidden=false}
+  if(location.hash){cover.remove();start()}
+  else{
+    root.classList.add('lock');scrollTo(0,0);
+    const pic=hero.querySelector('img');
+    Promise.race([Promise.all([document.fonts?.ready,pic.decode?.().catch(()=>{})]),new Promise(k=>setTimeout(k,4000))]).then(()=>cover.querySelectorAll(FX).forEach(show));
+    $('open').onclick=()=>{play();cover.classList.add('open');root.classList.remove('lock');setTimeout(start,700);setTimeout(()=>cover.remove(),2300);$('open').blur()};
+  }
+}
+// chiều cao trang ảnh, để giấy bắt đầu phủ đúng lúc khách xem hết ảnh
+{const set=e=>e.style.setProperty('--h',e.offsetHeight+'px');$$('.pin').forEach(e=>{set(e);if(window.ResizeObserver)new ResizeObserver(()=>set(e)).observe(e)})}
+// hai người tiến lại gần nhau theo nhịp cuộn
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const duo=$('duo');let q=0;
+const f=()=>{q=0;const r=duo.getBoundingClientRect(),v=innerHeight,p=Math.min(1,Math.max(0,(v-r.top)/Math.min(v,r.height*1.15)));if(r.bottom>-200&&r.top<v+300)duo.style.setProperty('--m',((1-p)**2).toFixed(4))};
+addEventListener('scroll',()=>{q||=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}
