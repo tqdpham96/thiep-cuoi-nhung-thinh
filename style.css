@@ -77,16 +77,25 @@ em,.it{font-style:italic}
 /* ---------- bìa gập ---------- */
 #cover{display:none}
 .js #cover{display:grid;place-items:center;position:fixed;z-index:20;inset:0;width:min(100%,460px);margin:0 auto;overflow:hidden;perspective:1600px;text-align:center;--accent:var(--gold)}
-.door{position:absolute;inset:0 50% 0 0;overflow:hidden;background:var(--paper) url(img/nen.jpg) 0 0/200% auto repeat-y;transform-origin:0 50%;transition:transform 1.7s cubic-bezier(.7,0,.2,1) .25s;box-shadow:0 0 calc(16*var(--u)) rgba(60,44,20,.2)}
+.door{position:absolute;inset:0 50% 0 0;overflow:hidden;background:var(--paper) url(img/nen.jpg) 0 0/200% auto repeat-y;transform-origin:0 50%;transition:transform 1.7s cubic-bezier(.7,0,.2,1);box-shadow:0 0 calc(16*var(--u)) rgba(60,44,20,.2)}
 .door.p{inset:0 0 0 50%;background-position:100% 0;transform-origin:100% 50%}
 .door::after{content:"";position:absolute;inset:calc(14*var(--u)) 0 calc(14*var(--u)) calc(14*var(--u));border:1px solid var(--line);border-right:0}
 .door.p::after{inset:calc(14*var(--u)) calc(14*var(--u)) calc(14*var(--u)) 0;border:1px solid var(--line);border-left:0}
 .door .hoa{--w:118}
-.seal{position:relative;display:grid;justify-items:center;padding:0 var(--s3);transition:opacity .5s ease}
-.seal .mono{width:calc(170*var(--u))}
-.seal p{margin-top:var(--s3)}.seal #guest{margin-top:var(--s1);font-size:calc(20*var(--u));text-transform:none;overflow-wrap:anywhere}
-.seal .btn{margin-top:var(--s3)}
-#cover.open{pointer-events:none}#cover.open .seal{opacity:0}
+.seal{position:relative;width:100%;display:grid;justify-items:center}
+.seal>:not(.band){transition:opacity .5s ease}
+/* đai giấy ôm ngang thiệp, cô dâu chú rể khiêu vũ trên đai */
+.band{position:relative;justify-self:stretch;height:calc(172*var(--u));margin-top:calc(28*var(--u));display:grid;place-items:center;overflow:hidden;background:var(--moss2);background-image:linear-gradient(180deg,rgba(255,255,255,.07),transparent 22%,transparent 80%,rgba(0,0,0,.12));color:var(--champ);--df:var(--moss2);--dh:var(--night);box-shadow:0 calc(5*var(--u)) calc(16*var(--u)) rgba(40,30,10,.32)}
+.band::before,.band::after{content:"";position:absolute;inset:calc(8*var(--u)) 0 auto;border-top:1px dashed var(--champ);opacity:.75}.band::after{inset:auto 0 calc(8*var(--u))}
+.dance{display:block;width:calc(128*var(--u));aspect-ratio:250/290;overflow:visible}
+.dance path{fill:var(--df);stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dance .th{fill:none;stroke-width:1.400}.dance .hr0{fill:var(--dh)}.dance .vl{fill:currentColor;fill-opacity:.13;stroke-width:1;stroke-opacity:.8}
+.stage{height:calc(162*var(--u));margin:var(--s2) 0 var(--s1);display:grid;place-items:center;overflow:hidden;color:var(--champ);--df:var(--night);--dh:var(--moss)}
+.seal .mono{width:calc(142*var(--u))}
+.seal p{margin-top:calc(24*var(--u))}.seal #guest{margin-top:var(--s1);font-size:calc(20*var(--u));text-transform:none;overflow-wrap:anywhere;padding:0 var(--s3)}
+.seal .btn{margin-top:calc(30*var(--u))}
+#cover.go{pointer-events:none}#cover.go .seal>:not(.band){opacity:0}
+.band.off{transform:translateX(104%);transition:transform 1.1s cubic-bezier(.6,0,.3,1)}
 #cover.open .door{transform:translateX(-102%) rotateY(28deg)}#cover.open .door.p{transform:translateX(102%) rotateY(-28deg)}
 
 /* ---------- 1. mở đầu ---------- */
@@ -182,7 +191,7 @@ em,.it{font-style:italic}
 #end{position:sticky;bottom:0;z-index:0;overflow:hidden;background:var(--night)}
 #end img{aspect-ratio:400/330;object-fit:cover;object-position:0 50%;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
 #end .t{position:relative;margin-top:calc(-34*var(--u));padding-bottom:calc(64*var(--u))}
-#end .mono{width:calc(84*var(--u));margin-top:var(--s3)}
+
 
 /* ---------- nhạc, hộp thoại ---------- */
 #mu{position:fixed;z-index:10;right:calc(max(0px,(100vw - 460px)/2) + 12*var(--u));bottom:calc(14*var(--u) + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid var(--champ);border-radius:50%;background:rgba(42,54,27,.88);color:var(--champ);cursor:pointer}
@@ -201,6 +210,7 @@ dialog[open]{animation:fd .5s var(--ease)}dialog[open]::backdrop{animation:fd .5
 /* máy bật "giảm chuyển động": chỉ hiện dần, không trượt, không xoay */
 @media(prefers-reduced-motion:reduce){
   .js .r,.js #hero:not(.go) img,.js #rail button:not(.on) img,.js #tl li::before,#duo img{transform:none!important}
+  .band.off{transform:none;opacity:0;transition:opacity .5s}
   .door,#cover.open .door,#cover.open .door.p{transform:none;transition:opacity .6s}#cover.open .door{opacity:0}
   #mu.on svg,.dots i{animation:none}
 }
