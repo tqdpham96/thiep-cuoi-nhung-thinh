@@ -17,8 +17,8 @@ const tick=()=>{const t=Math.max(0,Math.floor((WED-Date.now())/1000));[Math.floo
 // ----- album -----
 {const rail=$('rail');let cur=0;
 rail.innerHTML=ALBUM.map((n,i)=>`<button type="button" class="${i?'':'on'}" aria-label="Phóng to ảnh ${i+1}"><img src="img/${n}.jpg" alt="Ảnh cưới ${i+1}" loading="lazy"></button>`).join('');
-const k=[...rail.children],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const go=i=>{i=(i+k.length)%k.length;rail.scrollTo({left:k[i].offsetLeft-(rail.clientWidth-k[i].offsetWidth)/2,behavior:still?'auto':'smooth'})};
+const k=[...rail.children];
+const go=i=>{i=(i+k.length)%k.length;rail.scrollTo({left:k[i].offsetLeft-(rail.clientWidth-k[i].offsetWidth)/2,behavior:'smooth'})};
 const mark=i=>{cur=i;k.forEach((b,j)=>b.classList.toggle('on',j===i));$('bar').style.setProperty('--p',(i+1)/k.length)};mark(0);
 $('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
 rail.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}};
@@ -37,7 +37,6 @@ try{if(!d.get('bo-trong'))await fetch(GF.url,{method:'POST',mode:'no-cors',body:
 b.disabled=false;b.textContent=t}}
 
 // ----- nhạc: bắt đầu khi khách chạm "Mở thiệp" -----
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const au=$('au'),mu=$('mu');let want=false;
 const play=()=>{want=true;au.play().catch(()=>{})};
 mu.onclick=()=>{if(au.paused)play();else{want=false;au.pause()}};
@@ -62,17 +61,19 @@ else{
     root.classList.add('lock');scrollTo(0,0);
     const pic=hero.querySelector('img');
     Promise.race([Promise.all([document.fonts?.ready,pic.decode?.().catch(()=>{})]),new Promise(k=>setTimeout(k,4000))]).then(()=>cover.querySelectorAll(FX).forEach(show));
-    // chạm mở: hai người nắm tay chạy khỏi đai giấy, đai trượt theo, rồi hai cánh bìa mở ra
-    const duoBia=dance(cover.querySelector('.dance')),later=(f,ms)=>setTimeout(f,still?0:ms);
+    // chạm mở: hai người lướt đi theo điệu valse, dải lụa bay theo, rồi hai cánh bìa mở ra
+    const duoBia=dance(cover.querySelector('.band')),later=setTimeout;
     $('open').onclick=()=>{play();$('open').blur();cover.classList.add('go');duoBia.leave();
-      later(()=>cover.querySelector('.band').classList.add('off'),1050);
-      later(()=>{cover.classList.add('open');root.classList.remove('lock');later(start,450);setTimeout(()=>{duoBia.play(false);cover.remove()},1800)},1650)};
+      later(()=>{cover.classList.add('open');root.classList.remove('lock');later(start,450);setTimeout(()=>{duoBia.play(false);cover.remove()},1800)},1500)};
   }
 }
 // chiều cao trang ảnh, để giấy bắt đầu phủ đúng lúc khách xem hết ảnh
 {const set=e=>e.style.setProperty('--h',e.offsetHeight+'px');$$('.pin').forEach(e=>{set(e);if(window.ResizeObserver)new ResizeObserver(()=>set(e)).observe(e)})}
-dance(end.querySelector('.dance'),'cross');
+dance(end.querySelector('.stage'),'cross');
 // hai người tiến lại gần nhau theo nhịp cuộn
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const duo=$('duo');let q=0;
+{const duo=$('duo');let q=0;
 const f=()=>{q=0;const r=duo.getBoundingClientRect(),v=innerHeight,p=Math.min(1,Math.max(0,(v-r.top)/Math.min(v,r.height*1.15)));if(r.bottom>-200&&r.top<v+300)duo.style.setProperty('--m',((1-p)**2).toFixed(4))};
 addEventListener('scroll',()=>{q||=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}
+// máy đang tắt hiệu ứng (Windows: Animation effects, iPhone: Giảm chuyển động): thiệp vẫn chạy, kèm nút để khách tạm dừng
+{const b=$('mo');b.hidden=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+b.onclick=()=>{const p=root.classList.toggle('dung');b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'Chạy chuyển động':'Tạm dừng chuyển động')}}
