@@ -76,7 +76,9 @@ em,.it,#grid b,#cd small,#f label.l,#f legend{font-family:var(--f-it);font-style
 .js .dw.in{-webkit-mask-position:0 100%;mask-position:0 100%}
 /* chuyển cảnh: trang ảnh đứng yên, tờ giấy lướt lên phủ qua */
 .scene{position:relative}
-.pin{position:sticky;top:min(0px,calc(100svh - var(--h,9999px)))}
+.pin{min-height:100svh;position:sticky;top:min(0px,calc(100svh - var(--h,9999px)))}
+/* cuộn tới chân trang thì trang đứng yên thêm nửa màn hình rồi tờ giấy sau mới lướt lên */
+.pin+.paper,.pin+.last{margin-top:50svh}
 
 /* ---------- bìa gập ---------- */
 #cover{display:none}
@@ -197,7 +199,7 @@ em,.it,#grid b,#cd small,#f label.l,#f legend{font-family:var(--f-it);font-style
 
 /* ---------- nhạc, hộp thoại ---------- */
 #mu{position:fixed;z-index:10;right:calc(max(0px,(100vw - 460px)/2) + 12*var(--u));bottom:calc(14*var(--u) + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid var(--champ);border-radius:50%;background:rgba(42,54,27,.88);color:var(--champ);cursor:pointer}
-#mo{position:fixed;z-index:30;right:calc(max(0px,(100vw - 460px)/2) + 12*var(--u));bottom:calc(14*var(--u) + 54px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--champ);filter:drop-shadow(0 0 3px rgba(20,28,11,.9));cursor:pointer}#mo svg{width:17px;fill:currentColor}#mo .q,.dung #mo .p{display:none}.dung #mo .q{display:inline}
+#mo{position:fixed;z-index:30;right:calc(max(0px,(100vw - 460px)/2) + 12*var(--u));bottom:calc(14*var(--u) + 54px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;display:grid;place-items:center;border:8px solid transparent;border-radius:50%;background:rgba(42,54,27,.88) padding-box;color:var(--champ);cursor:pointer}#mo svg{width:13px;fill:currentColor}#mo .q,.dung #mo .p{display:none}.dung #mo .q{display:inline}
 #mu svg{width:19px;fill:currentColor}#mu:not(.on) svg{opacity:.55}#mu:not(.on)::after{content:"";position:absolute;width:26px;height:1.5px;background:currentColor;transform:rotate(-45deg)}
 #mu.on svg{animation:nh 4s ease-in-out infinite}@keyframes nh{50%{transform:rotate(12deg) scale(1.08)}}
 dialog{position:fixed;inset:0;margin:auto;border:0;padding:0;width:min(92vw,410px);max-height:92svh;overflow:auto;text-align:center;opacity:1}

@@ -52,7 +52,7 @@ if(!('IntersectionObserver' in window)){root.classList.remove('js');root.classLi
 else{
   watch($$(FX).filter(e=>!hero.contains(e)&&!end.contains(e)&&!e.closest('#cover')),{threshold:.1,rootMargin:'0px 0px -7% 0px'});
   // phần kết nằm sẵn dưới tờ giấy: đợi mép giấy nhấc lên mới chạy
-  new IntersectionObserver((s,o)=>{if(s.some(x=>x.isIntersecting||x.boundingClientRect.top<0)){end.querySelectorAll(FX).forEach(show);o.disconnect()}},{rootMargin:'0px 0px -30% 0px'}).observe($('lift'));
+  const nhac=()=>{if($('lift').getBoundingClientRect().top<innerHeight*.7){end.querySelectorAll(FX).forEach(show);removeEventListener('scroll',nhac)}};addEventListener('scroll',nhac,{passive:true});
 
   const cover=$('cover'),guest=(new URLSearchParams(location.search).get('khach')||'').normalize('NFC').trim().slice(0,60);
   if(guest){$('guest').textContent=guest;$('guest').hidden=false}
@@ -64,11 +64,18 @@ else{
     // chạm mở: hai người lướt đi theo điệu valse, dải lụa bay theo, rồi hai cánh bìa mở ra
     const duoBia=dance(cover.querySelector('.band')),later=setTimeout;
     $('open').onclick=()=>{play();$('open').blur();cover.classList.add('go');duoBia.leave();
-      later(()=>{cover.classList.add('open');root.classList.remove('lock');later(start,450);setTimeout(()=>{duoBia.play(false);cover.remove()},1800)},1500)};
+      later(()=>{cover.classList.add('open');root.classList.remove('lock');later(start,450);setTimeout(()=>{duoBia.play(false);cover.remove()},1800)},1750)};
   }
 }
 // chiều cao trang ảnh, để giấy bắt đầu phủ đúng lúc khách xem hết ảnh
 {const set=e=>e.style.setProperty('--h',e.offsetHeight+'px');$$('.pin').forEach(e=>{set(e);if(window.ResizeObserver)new ResizeObserver(()=>set(e)).observe(e)})}
+// chuột có con lăn: mỗi nấc cuộn ngắn hơn và trôi êm (bàn di chuột, màn cảm ứng giữ nguyên cách cuộn của máy)
+{let to=0,id=0,t0=0;const stop=()=>{cancelAnimationFrame(id);id=0};
+const f=t=>{const y=scrollY,d=to-y,k=1-Math.exp(-Math.min(50,t-t0)/170);t0=t;if(Math.abs(d)<1)return stop();scrollTo({top:y+(Math.abs(d*k)<1?Math.sign(d):d*k),behavior:'instant'});id=requestAnimationFrame(f)};
+addEventListener('wheel',e=>{if(e.ctrlKey||e.shiftKey||root.classList.contains('lock')||e.target.closest('dialog,textarea')||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+const d=e.deltaMode===1?e.deltaY*33:e.deltaY;if(Math.abs(d)<50)return stop();
+e.preventDefault();if(!id){to=scrollY;t0=performance.now();id=requestAnimationFrame(f)}to=Math.max(0,Math.min(root.scrollHeight-innerHeight,to+Math.sign(d)*Math.min(Math.abs(d),240)*.6))},{passive:false});
+for(const n of['pointerdown','touchstart','keydown'])addEventListener(n,stop,{passive:true})}
 dance(end.querySelector('.stage'),'cross');
 // hai người tiến lại gần nhau theo nhịp cuộn
 {const duo=$('duo');let q=0;
