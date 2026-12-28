@@ -1,6 +1,16 @@
 const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)], root=document.documentElement;
 const WED=new Date('2027-01-23T11:00:00+07:00'), Y=2027, M=1, D=23;
-const ALBUM=['a2','a1','a3','manh2','a4','bride','groom','a5','a6','a7','a8','a9','a10','a11'];
+const ALBUM=[
+  ['k1','Hai bạn nắm tay giơ cao như đang khiêu vũ, dưới chân là hoa trắng','rgb(200,194,177)'],
+  ['k2','Cô dâu thì thầm vào tai chú rể trên chiếc ghế gỗ','rgb(198,192,175)'],
+  ['k3','Cô dâu ôm chầm lấy chú rể, cả hai cười nhắm mắt','rgb(183,177,161)'],
+  ['k4','Hai bàn tay đeo nhẫn cưới đặt lên nhau','rgb(147,132,112)'],
+  ['k5','Hai bạn hôn nhau sau bó hoa trắng','rgb(171,160,142)'],
+  ['k6','Chú rể cầm tấm voan dài chạy qua trước cô dâu','rgb(92,97,68)'],
+  ['k7','Hai bạn nắm tay, cô dâu cười sau bó tulip trắng','rgb(96,98,75)'],
+  ['k8','Cô dâu ngồi trên bãi cỏ, tà váy trải rộng','rgb(117,121,96)'],
+  ['k9','Chú rể bế bổng cô dâu giữa những cánh hoa bay','rgb(111,115,84)'],
+  ['k10','Hai bạn đứng nhìn nhau trên bãi cỏ','rgb(86,92,64)']];
 // Google Form nhận câu trả lời: link .../formResponse và mã entry của từng câu
 const GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSdAd9jjCc8Yw9JYJjIw4fy_CZ3n7_iDIxzuqAxfbhENHpeIqg/formResponse',ten:'entry.1996515951','loi-nhan':'entry.1555842566','tham-du':'entry.1768482207','so-nguoi':'entry.2003505056','khach-cua':'entry.1642000134'};
 
@@ -14,16 +24,30 @@ $('cd').innerHTML=['ngày','giờ','phút','giây'].map(t=>`<div><b class="key">
 const s=[...$('cd').querySelectorAll('b')];
 const tick=()=>{const t=Math.max(0,Math.floor((WED-Date.now())/1000));[Math.floor(t/86400),p(Math.floor(t/3600)%24),p(Math.floor(t/60)%60),p(t%60)].forEach((v,i)=>{if(s[i].textContent!=v)s[i].textContent=v})};tick();setInterval(tick,1000)}
 
-// ----- album -----
-{const rail=$('rail');let cur=0;
-rail.innerHTML=ALBUM.map((n,i)=>`<button type="button" class="${i?'':'on'}" aria-label="Phóng to ảnh ${i+1}"><img src="img/${n}.jpg" alt="Ảnh cưới ${i+1}" loading="lazy"></button>`).join('');
-const k=[...rail.children];
-const go=i=>{i=(i+k.length)%k.length;rail.scrollTo({left:k[i].offsetLeft-(rail.clientWidth-k[i].offsetWidth)/2,behavior:'smooth'})};
-const mark=i=>{cur=i;k.forEach((b,j)=>b.classList.toggle('on',j===i));$('bar').style.setProperty('--p',(i+1)/k.length)};mark(0);
-$('pv').onclick=()=>go(cur-1);$('nx').onclick=()=>go(cur+1);
-rail.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d)}};
-rail.addEventListener('scroll',()=>{const i=Math.max(0,Math.min(k.length-1,Math.round(rail.scrollLeft/(k[1].offsetLeft-k[0].offsetLeft))));if(i!==cur)mark(i)},{passive:true});
-k.forEach((b,i)=>b.onclick=()=>{if(i!==cur)return go(i);$('lb').querySelector('img').src=b.firstChild.src;$('lb').showModal()})}
+// ----- album: mỗi ảnh [tên file, mô tả, màu quầng sáng quanh khung] -----
+{const al=$('al'),kh=al.querySelector('.khung'),voan=al.querySelector('.voan'),tu=$('tu'),lb=$('lb'),n=ALBUM.length;let cur=-1,z=0,luot=0,thay=false,giu=false,dung=false;
+kh.prepend(...ALBUM.map(([,t],i)=>{const f=document.createElement('figure');f.innerHTML=`<img alt="${t}" draggable="false" width="720" height="1080">`;f.ariaHidden='true';return f}));
+$('vach').innerHTML='<i></i>'.repeat(n);
+const F=[...kh.querySelectorAll('figure')],V=[...$('vach').children],nap=i=>{const m=F[(i+n)%n].firstChild;if(!m.src)m.src=`img/${ALBUM[(i+n)%n][0]}.jpg`;return m};
+const nghi=()=>al.classList.toggle('nghi',!thay||giu||dung||lb.open);
+const go=async(i,h=1)=>{i=(i+n)%n;if(i===cur)return;const k=++luot,m=nap(i),dau=cur<0;await Promise.race([m.decode?.().catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);if(k!==luot)return;
+  cur=i;const f=F[i];f.className='';void f.offsetWidth;f.style.zIndex=++z;f.style.setProperty('--h',h);f.className='hien'+(dau?'':h>0?' toi':' toi lui');
+  F.forEach((e,j)=>e.ariaHidden=j===i?null:'true');al.style.setProperty('--mau',ALBUM[i][2]);
+  const xong=()=>F.forEach(e=>{if(+e.style.zIndex<+f.style.zIndex)e.className=''});
+  if(!dau){f.onanimationend=e=>{if(e.animationName==='lo'){f.classList.remove('toi','lui');xong()}};
+    voan.animate([{transform:`translateX(${h*75}%)`,opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.7},{transform:`translateX(${h*-75}%)`,opacity:0}],{duration:1900,easing:'cubic-bezier(.45,.05,.3,1)'})}
+  V.forEach((v,j)=>v.className=j<i?'qua':'');void V[i].offsetWidth;V[i].className='dang';tu.firstChild.textContent=`${i+1} / ${n}`;nap(i+1);nap(i-1)};
+tu.firstChild.textContent=`1 / ${n}`;
+$('vach').addEventListener('animationend',()=>go(cur+1));
+$('nx').onclick=()=>go(cur+1);$('pv').onclick=()=>go(cur-1,-1);
+tu.onclick=()=>{dung=!dung;tu.setAttribute('aria-pressed',dung);tu.setAttribute('aria-label',dung?'Tiếp tục chuyển ảnh':'Tạm dừng chuyển ảnh');nghi()};
+const to=()=>{const m=lb.querySelector('img');m.src=F[cur].firstChild.src;m.alt=ALBUM[cur][1];lb.showModal();nghi()};lb.addEventListener('close',nghi);
+al.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d,d)}else if(e.key==='Enter')to()};
+// vuốt ngang để chuyển ảnh, giữ tay để dừng lại ngắm, chạm nhẹ để phóng to
+let x0=null,t0=0;al.onpointerdown=e=>{if(e.button)return;x0=e.clientX;t0=e.timeStamp;giu=true;nghi()};
+const buong=e=>{if(x0===null)return;const d=e.clientX-x0,cham=e.timeStamp-t0<350;x0=null;giu=false;nghi();if(e.type!=='pointerup')return;if(Math.abs(d)>32)go(cur-Math.sign(d),-Math.sign(d));else if(cham&&Math.abs(d)<8&&al.contains(e.target))to()};
+addEventListener('pointerup',buong);addEventListener('pointercancel',buong);
+if(window.IntersectionObserver){new IntersectionObserver(([x],o)=>{if(x.isIntersecting){o.disconnect();go(0)}},{rootMargin:'600px'}).observe(al);new IntersectionObserver(([x])=>{thay=x.intersectionRatio>=.4;nghi()},{threshold:[0,.4]}).observe(al)}else{thay=true;go(0);nghi()}}
 $$('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('.x'))d.close()});
 
 // ----- xác nhận tham dự -----
