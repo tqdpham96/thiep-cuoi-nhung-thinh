@@ -66,6 +66,21 @@ const CHU={
  '죄송합니다. 전송되지 않았어요. 다시 한번 눌러 주시거나 신랑 신부에게 직접 연락해 주세요.'],
 'Chúng mình đã nhận được lời nhắn rồi ạ.':['We have received your reply.','Eure Antwort ist bei uns angekommen.','Nous avons bien reçu votre réponse.','보내 주신 답장을 잘 받았습니다.'],
 'Cảm ơn mọi người đã dành tình cảm cho ngày vui của hai đứa.':['Thank you for being part of our happy day.','Danke, dass ihr an unserem Glück teilhabt.','Merci de partager notre bonheur.','저희의 기쁜 날에 마음을 전해 주셔서 감사합니다.'],
+// hộp mừng cưới
+'Hộp mừng cưới':['Wedding gift','Hochzeitsgeschenk','Cadeau de mariage','마음 전하실 곳'],
+'Có mọi người chung vui đã là món quà quý nhất với chúng mình rồi. Nếu ở xa chưa về được mà vẫn muốn gửi lời chúc phúc, mọi người có thể gửi qua phong bì dưới đây nhé.':[
+ 'Celebrating with you is the greatest gift of all. If you are far away and would still like to send your blessings, you can do so through the envelopes below.',
+ 'Mit euch zu feiern ist das schönste Geschenk. Wer weit weg ist und uns trotzdem etwas schenken möchte, kann das über die Umschläge hier tun.',
+ 'Votre présence est le plus beau des cadeaux. Si vous êtes loin et souhaitez tout de même nous faire un geste, vous pouvez utiliser les enveloppes ci-dessous.',
+ '함께해 주시는 것만으로도 가장 큰 선물입니다. 멀리 계셔서 참석이 어려우신 분은 아래 봉투로 축하의 마음을 전하실 수 있습니다.'],
+'Chạm vào phong bì để xem mã QR':['Tap an envelope to see the QR code','Umschlag antippen, um den QR-Code zu sehen','Touchez une enveloppe pour voir le code QR','봉투를 누르면 QR 코드가 보여요'],
+'Mừng cưới':['Wedding gift','Hochzeitsgeschenk','Cadeau de mariage','축하의 마음'],
+'Mừng cưới chú rể':['Gift for the groom','Geschenk für den Bräutigam','Cadeau pour le marié','신랑에게 마음 전하기'],'Mừng cưới cô dâu':['Gift for the bride','Geschenk für die Braut','Cadeau pour la mariée','신부에게 마음 전하기'],
+'Mã QR chuyển khoản':['Bank transfer QR code','QR-Code für die Überweisung','Code QR pour le virement','계좌 이체 QR 코드'],
+'Tên ngân hàng':['Bank name','Name der Bank','Nom de la banque','은행명'],'Mẫu':['Sample','Muster','Exemple','견본'],
+'Sao chép số tài khoản':['Copy account number','Kontonummer kopieren','Copier le numéro de compte','계좌번호 복사'],'Đã sao chép':['Copied','Kopiert','Copié','복사했어요'],
+'Nhấn giữ số tài khoản để chép':['Press and hold the number to copy','Nummer gedrückt halten zum Kopieren','Appuyez longuement sur le numéro','번호를 길게 눌러 복사해 주세요'],
+'Lưu ảnh QR':['Save QR image','QR-Bild speichern','Enregistrer le QR','QR 이미지 저장'],
 // trang cuối
 'Hẹn gặp trong ngày vui':['See you on our big day','Bis zu unserem großen Tag','À très bientôt','기쁜 날에 만나요'],
 // mô tả cho trình đọc màn hình
@@ -85,6 +100,8 @@ const dich=s=>ma==='vi'?s:CHU[s]?.[MA.indexOf(ma)-1]??s;
 const quet=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const s=n.data.trim();if(!goc.has(n)&&CHU[s])goc.set(n,s)}
  for(const a of['aria-label','alt','placeholder'])document.querySelectorAll(`[${a}]`).forEach(e=>{const s=e.getAttribute(a);if(!CHU[s])return;const m=goc.get(e)||{};m[a]??=s;goc.set(e,m)})};
 const nhan=(e,s)=>{const m=goc.get(e)||{};m['aria-label']=s;goc.set(e,m);e.setAttribute('aria-label',dich(s))};
+// đặt chữ cho một ô từ mã lệnh: nhớ câu gốc rồi hiện theo ngôn ngữ đang chọn
+const chu=(e,s)=>{let n=e.firstChild;if(!n||n.nodeType!==3){n=new Text;e.replaceChildren(n)}goc.set(n,s);n.data=dich(s)};
 const ghi=m=>{ma=m;el.lang=m;goc.forEach((s,n)=>{if(n.nodeType===3)n.data=dich(s);else for(const a in s)n.setAttribute(a,dich(s[a]))})};
 // nút tròn phía trên nút nhạc và bảng chọn
 const nut=document.getElementById('nn'),bang=document.getElementById('bang');
@@ -97,10 +114,10 @@ bang.onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(m){dong(true);
 bang.onkeydown=e=>{const i=muc.indexOf(document.activeElement),d={ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();muc[(i+d+muc.length)%muc.length].focus()}else if(e.key==='Escape')dong(true);else if(e.key==='Tab')dong()};
 addEventListener('pointerdown',e=>{if(!e.target.closest('#bang,#nn'))dong()});
 // đổi chữ mà giữ nguyên chỗ khách đang đọc, chữ mới hiện dần
-const doi=m=>{if(m===ma)return;const neo=[...document.querySelectorAll('.paper p,.paper h2,.paper fieldset,#al,#tl li')].find(e=>e.getBoundingClientRect().bottom>innerHeight*.35),y=neo?.getBoundingClientRect().top;
+const doi=m=>{if(m===ma)return;const neo=[...document.querySelectorAll('.paper p,.paper h2,.paper fieldset,.pb,#al,#tl li')].find(e=>e.getBoundingClientRect().bottom>innerHeight*.35),y=neo?.getBoundingClientRect().top;
  ghi(m);ve();try{localStorage.setItem('nn',m)}catch{}
  if(neo){const d=neo.getBoundingClientRect().top-y;if(Math.abs(d)>1)scrollBy({top:d,behavior:'instant'})}
  const da=new Set();goc.forEach((s,n)=>{const p=n.nodeType===3&&n.parentElement;if(!p||da.has(p)||p.closest('.js .r:not(.in),dialog'))return;da.add(p);p.animate?.([{opacity:0},{opacity:1}],{duration:700,easing:'ease-out'})})};
 // mặc định tiếng Việt; khách đã chọn thì lần sau giữ lựa chọn đó; link có ?lang=en, de, fr, ko mở thẳng ngôn ngữ đó
 const chay=()=>{quet();let m=new URLSearchParams(location.search).get('lang');if(!MA.includes(m))try{m=localStorage.getItem('nn')}catch{m=null}if(m!=='vi'&&MA.includes(m))ghi(m);ve()};
-return{nhan,chay}})();
+return{nhan,chu,chay}})();
