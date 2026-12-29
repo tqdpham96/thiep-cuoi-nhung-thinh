@@ -1,16 +1,16 @@
 const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)], root=document.documentElement;
 const WED=new Date('2027-01-23T11:00:00+07:00'), Y=2027, M=1, D=23;
 const ALBUM=[
-  ['k1','Hai bạn nắm tay giơ cao như đang khiêu vũ, dưới chân là hoa trắng','rgb(200,194,177)'],
-  ['k2','Cô dâu thì thầm vào tai chú rể trên chiếc ghế gỗ','rgb(198,192,175)'],
-  ['k3','Cô dâu ôm chầm lấy chú rể, cả hai cười nhắm mắt','rgb(183,177,161)'],
-  ['k4','Hai bàn tay đeo nhẫn cưới đặt lên nhau','rgb(147,132,112)'],
-  ['k5','Hai bạn hôn nhau sau bó hoa trắng','rgb(171,160,142)'],
-  ['k6','Chú rể cầm tấm voan dài chạy qua trước cô dâu','rgb(92,97,68)'],
-  ['k7','Hai bạn nắm tay, cô dâu cười sau bó tulip trắng','rgb(96,98,75)'],
-  ['k8','Cô dâu ngồi trên bãi cỏ, tà váy trải rộng','rgb(117,121,96)'],
-  ['k9','Chú rể bế bổng cô dâu giữa những cánh hoa bay','rgb(111,115,84)'],
-  ['k10','Hai bạn đứng nhìn nhau trên bãi cỏ','rgb(86,92,64)']];
+  ['k1','Hai bạn nắm tay giơ cao như đang khiêu vũ, dưới chân là hoa trắng','rgb(192,187,180)'],
+  ['k2','Cô dâu thì thầm vào tai chú rể trên chiếc ghế gỗ','rgb(201,195,188)'],
+  ['k3','Hai bàn tay đeo nhẫn cưới đặt lên nhau','rgb(169,146,130)'],
+  ['k4','Cô dâu ngồi nghiêng giữa những bó hoa trắng','rgb(207,205,201)'],
+  ['k5','Cô dâu ôm chầm lấy chú rể, cả hai cười rạng rỡ','rgb(186,178,173)'],
+  ['k6','Chú rể cầm tấm voan dài chạy qua trước cô dâu','rgb(50,58,44)'],
+  ['k7','Hai bạn nắm tay, cô dâu cười sau bó tulip trắng','rgb(63,65,55)'],
+  ['k8','Hai bạn hôn nhau sau bó hoa, tấm voan bay quanh','rgb(95,98,86)'],
+  ['k9','Chú rể bế bổng cô dâu giữa những cánh hoa bay','rgb(62,71,54)'],
+  ['k10','Hai bạn nắm tay trên bãi cỏ, cô dâu quay lại cười','rgb(46,55,40)']];
 // Google Form nhận câu trả lời: link .../formResponse và mã entry của từng câu
 const GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSdAd9jjCc8Yw9JYJjIw4fy_CZ3n7_iDIxzuqAxfbhENHpeIqg/formResponse',ten:'entry.1996515951','loi-nhan':'entry.1555842566','tham-du':'entry.1768482207','so-nguoi':'entry.2003505056','khach-cua':'entry.1642000134'};
 
@@ -28,7 +28,7 @@ const tick=()=>{const t=Math.max(0,Math.floor((WED-Date.now())/1000));[Math.floo
 {const al=$('al'),kh=al.querySelector('.khung'),voan=al.querySelector('.voan'),tu=$('tu'),lb=$('lb'),n=ALBUM.length;let cur=-1,z=0,luot=0,thay=false,giu=false,dung=false;
 kh.prepend(...ALBUM.map(([,t],i)=>{const f=document.createElement('figure');f.innerHTML=`<img alt="${t}" draggable="false" width="720" height="1080">`;f.ariaHidden='true';return f}));
 $('vach').innerHTML='<i></i>'.repeat(n);
-const F=[...kh.querySelectorAll('figure')],V=[...$('vach').children],nap=i=>{const m=F[(i+n)%n].firstChild;if(!m.src)m.src=`img/${ALBUM[(i+n)%n][0]}.jpg`;return m};
+const F=[...kh.querySelectorAll('figure')],V=[...$('vach').children],nap=i=>{const m=F[(i+n)%n].firstChild;if(!m.src)m.src=`img/${ALBUM[(i+n)%n][0]}.jpg?v=2`;return m};
 const nghi=()=>al.classList.toggle('nghi',!thay||giu||dung||lb.open);
 const go=async(i,h=1)=>{i=(i+n)%n;if(i===cur)return;const k=++luot,m=nap(i),dau=cur<0;await Promise.race([m.decode?.().catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);if(k!==luot)return;
   cur=i;const f=F[i];f.className='';void f.offsetWidth;f.style.zIndex=++z;f.style.setProperty('--h',h);f.className='hien'+(dau?'':h>0?' toi':' toi lui');
@@ -36,8 +36,7 @@ const go=async(i,h=1)=>{i=(i+n)%n;if(i===cur)return;const k=++luot,m=nap(i),dau=
   const xong=()=>F.forEach(e=>{if(+e.style.zIndex<+f.style.zIndex)e.className=''});
   if(!dau){f.onanimationend=e=>{if(e.animationName==='lo'){f.classList.remove('toi','lui');xong()}};
     voan.animate([{transform:`translateX(${h*75}%)`,opacity:0},{opacity:1,offset:.25},{opacity:1,offset:.7},{transform:`translateX(${h*-75}%)`,opacity:0}],{duration:1900,easing:'cubic-bezier(.45,.05,.3,1)'})}
-  V.forEach((v,j)=>v.className=j<i?'qua':'');void V[i].offsetWidth;V[i].className='dang';tu.firstChild.textContent=`${i+1} / ${n}`;nap(i+1);nap(i-1)};
-tu.firstChild.textContent=`1 / ${n}`;
+  V.forEach((v,j)=>v.className=j<i?'qua':'');void V[i].offsetWidth;V[i].className='dang';nap(i+1);nap(i-1)};
 $('vach').addEventListener('animationend',()=>go(cur+1));
 $('nx').onclick=()=>go(cur+1);$('pv').onclick=()=>go(cur-1,-1);
 tu.onclick=()=>{dung=!dung;tu.setAttribute('aria-pressed',dung);tu.setAttribute('aria-label',dung?'Tiếp tục chuyển ảnh':'Tạm dừng chuyển ảnh');nghi()};
