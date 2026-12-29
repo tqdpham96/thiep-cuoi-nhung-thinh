@@ -286,8 +286,8 @@ em,.it,#grid b,#cd small,#f label.l,#f legend{font-family:var(--f-it);font-style
 .trich{position:absolute;right:calc(16*var(--u));top:calc(30*var(--u));width:calc(200*var(--u));text-shadow:0 1px 10px rgba(0,0,0,.6)}
 .trich .script{font-size:calc(42*var(--u))}.trich .it{margin-top:calc(-2*var(--u));font-size:calc(19*var(--u));line-height:1.38}
 /* màn hình cao: chỗ trống chia đều trên đôi khiêu vũ, trên và dưới khối chữ */
-.ket{position:relative;z-index:0;flex:1 0 auto;display:flex;flex-direction:column;margin:calc(-34*var(--u)) 0 0}.ket .stage,.ket .muc{margin-top:auto!important}.ket>:last-child{margin-bottom:auto}.ket .script{transform:translateX(calc(-6*var(--u)))}.ket::before{inset:36% 2% -4%}
-#end .ket+footer{margin-top:calc(22*var(--u))}
+.ket{position:relative;z-index:0;flex:1 0 auto;display:flex;flex-direction:column;margin:calc(-34*var(--u)) 0 0}.ket .stage,.ket .muc{margin-top:auto!important}.ket>:last-child{margin-bottom:auto}.ket .script{transform:translateX(calc(-7*var(--u)))}.ket .muc{padding-top:calc(1.3*var(--u))}.ket::before{inset:36% 2% -4%}
+#end .ket+footer{margin-top:calc(20.7*var(--u))}
 #end .stage{height:calc(142*var(--u));margin:0 0 calc(12*var(--u))}
 /* mặt sàn: một vệt sáng mảnh dưới chân hai người */
 #end .stage::before{content:"";position:absolute;inset:auto calc(40*var(--u)) calc(7*var(--u));height:1px;background:linear-gradient(90deg,transparent,var(--champ) 30%,var(--champ) 70%,transparent);opacity:.55}
