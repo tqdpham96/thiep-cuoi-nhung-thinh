@@ -291,9 +291,10 @@ em,.it,#grid b,#cd small,#f label.l,#f legend{font-family:var(--f-it);font-style
 /* mặt sàn: một vệt sáng mảnh dưới chân hai người */
 #end .stage::before{content:"";position:absolute;inset:auto calc(40*var(--u)) calc(7*var(--u));height:1px;background:linear-gradient(90deg,transparent,var(--champ) 30%,var(--champ) 70%,transparent);opacity:.55}
 .ket .script{font-size:calc(58*var(--u));line-height:1.25}.ket .it{font-size:calc(20.5*var(--u))}
-#end footer{position:relative;margin:calc(26*var(--u)) calc(76*var(--u)) 0;padding:calc(14*var(--u)) 0 calc(20*var(--u) + env(safe-area-inset-bottom));border-top:1px solid rgba(236,210,162,.4);font-family:var(--f-title);font-size:calc(14.5*var(--u));line-height:1.5;color:var(--champ)}
+#end footer{position:relative;margin:calc(18*var(--u)) calc(76*var(--u)) 0;padding:calc(12*var(--u)) 0 calc(12*var(--u) + env(safe-area-inset-bottom));border-top:1px solid rgba(236,210,162,.4);font-family:var(--f-title);font-size:calc(14.5*var(--u));line-height:1.5;color:var(--champ)}
 
 /* ---------- nhạc, hộp thoại ---------- */
+#end footer small{display:block;margin-top:calc(8*var(--u));font:max(11px,calc(11.5*var(--u)))/1.5 var(--f-body);color:rgba(255,253,246,.72)}#end footer a{color:inherit;text-underline-offset:.2em}
 #mu{position:fixed;z-index:10;right:calc(max(0px,(100vw - 460px)/2) + 12*var(--u));bottom:calc(14*var(--u) + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;display:grid;place-items:center;border:1px solid var(--champ);border-radius:50%;background:rgba(42,54,27,.88);color:var(--champ);cursor:pointer}
 #mo{position:fixed;z-index:30;right:calc(max(0px,(100vw - 460px)/2) + 12*var(--u));bottom:calc(14*var(--u) + 108px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;display:grid;place-items:center;border:8px solid transparent;border-radius:50%;background:rgba(42,54,27,.88) padding-box;color:var(--champ);cursor:pointer}#mo svg{width:13px;fill:currentColor}#mo .q,.dung #mo .p{display:none}.dung #mo .q{display:inline}
 /* ---------- hộp mừng cưới: hai phong bì xanh rêu, đai ngà, dấu sáp T&N ---------- */

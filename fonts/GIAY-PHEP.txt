@@ -5,3 +5,6 @@ Lora: Copyright 2011 The Lora Project Authors.
 Tất cả theo SIL Open Font License 1.1: https://openfontlicense.org
 Gowun Batang (han-*.woff2, chỉ giữ chữ Hàn dùng trong thiệp): Copyright 2021 The Gowun Batang Project Authors.
 Cinzel (dau-*.woff2, chỉ giữ chữ có dấu tiếng Đức, Pháp): Copyright 2020 The Cinzel Project Authors.
+
+Nhạc nền (music.mp3): Je te veux, Erik Satie. Piano: Luis Kolodin, https://imslp.org/wiki/Special:ReverseLookup/849068
+Giấy phép CC BY-SA 4.0. Đã cắt, nối, nén nhẹ và chỉnh âm lượng bằng tools/cat-nhac.sh; bản đã chỉnh cũng theo CC BY-SA 4.0.

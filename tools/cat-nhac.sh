@@ -1,0 +1,4 @@
+#!/bin/sh
+# Cắt nhạc nền từ bản thu gốc "Je te veux" (Luis Kolodin): câu chính, câu giữa, rồi nối sang lần nhắc lại cuối có kết bài.
+# Dùng: sh cat-nhac.sh <file gốc> <file ra>. Chỗ nối ở quãng lặng 76,22 giây và 260,32 giây.
+ffmpeg -y -loglevel error -i "$1" -filter_complex "[0:a]atrim=7.25:76.24,asetpts=PTS-STARTPTS[a];[0:a]atrim=260.30:305.75,asetpts=PTS-STARTPTS[b];[a][b]acrossfade=d=0.04:c1=qsin:c2=qsin,acompressor=threshold=-24dB:ratio=1.8:attack=25:release=350:makeup=1.6,volume=2.2dB,alimiter=limit=0.84:level=false,afade=t=in:d=2.2:curve=qsin,afade=t=out:st=111.2:d=3.2:curve=qsin,apad=pad_dur=1.4" -map_metadata -1 -metadata title="Je te veux (Erik Satie), trích đoạn" -metadata artist="Luis Kolodin" -metadata copyright="CC BY-SA 4.0" -metadata comment="Nguồn: imslp.org/wiki/Special:ReverseLookup/849068; đã cắt, nối và chỉnh âm lượng" -ar 44100 -b:a 160k "$2"
