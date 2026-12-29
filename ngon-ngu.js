@@ -24,6 +24,7 @@ const CHU={
 'Năm 2027':['2027','2027','2027','토요일'],
 '( Tức ngày 16 tháng 12 năm Bính Ngọ )':['( 16th day of the 12th lunar month )','( 16. Tag des 12. Mondmonats )','( 16e jour du 12e mois lunaire )','( 음력 병오년 12월 16일 )'],
 'Hẹn gặp tại':['Join us at','Wir feiern hier','Rendez-vous à','예식 장소'],
+'Sảnh Wonder, tầng 2':['Wonder Hall, 2nd floor','Wonder-Saal, Ebene 2','Salle Wonder, niveau 2','2층 원더(Wonder) 홀'],
 'Chỉ đường':['Get directions','Anfahrt','Itinéraire','길 찾기'],
 'Xác nhận tham dự':['Kindly RSVP','Rückmeldung','Votre réponse','참석 여부 알리기'],
 // lịch
