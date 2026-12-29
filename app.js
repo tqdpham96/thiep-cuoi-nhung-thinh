@@ -39,7 +39,7 @@ const go=async(i,h=1)=>{i=(i+n)%n;if(i===cur)return;const k=++luot,m=nap(i),dau=
   V.forEach((v,j)=>v.className=j<i?'qua':'');void V[i].offsetWidth;V[i].className='dang';nap(i+1);nap(i-1)};
 $('vach').addEventListener('animationend',()=>go(cur+1));
 $('nx').onclick=()=>go(cur+1);$('pv').onclick=()=>go(cur-1,-1);
-tu.onclick=()=>{dung=!dung;tu.setAttribute('aria-pressed',dung);tu.setAttribute('aria-label',dung?'Tiếp tục chuyển ảnh':'Tạm dừng chuyển ảnh');nghi()};
+tu.onclick=()=>{dung=!dung;tu.setAttribute('aria-pressed',dung);NN.nhan(tu,dung?'Tiếp tục chuyển ảnh':'Tạm dừng chuyển ảnh');nghi()};
 const to=()=>{const m=lb.querySelector('img');m.src=F[cur].firstChild.src;m.alt=ALBUM[cur][1];lb.showModal();nghi()};lb.addEventListener('close',nghi);
 al.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(cur+d,d)}else if(e.key==='Enter')to()};
 // vuốt ngang để chuyển ảnh, giữ tay để dừng lại ngắm, chạm nhẹ để phóng to
@@ -53,11 +53,11 @@ $$('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('.x'))d.
 {const f=$('f'),so=$('so');
 const sync=()=>{const no=f.elements['tham-du'].value.startsWith('Xin lỗi');so.hidden=so.disabled=no};
 f.addEventListener('change',sync);
-f.onsubmit=async e=>{e.preventDefault();const b=$('send'),t=b.textContent,er=$('er'),d=new FormData(f),p=new URLSearchParams();
+f.onsubmit=async e=>{e.preventDefault();const b=$('send'),t=[...b.childNodes],er=$('er'),d=new FormData(f),p=new URLSearchParams();
 er.hidden=true;b.disabled=true;b.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';
 for(const k in GF)if(k!=='url'&&d.get(k))p.append(GF[k],d.get(k).replace(/\s*\n\s*/g,' '));
 try{if(!d.get('bo-trong'))await fetch(GF.url,{method:'POST',mode:'no-cors',body:p});f.reset();sync();$('ty').showModal()}catch{er.hidden=false}
-b.disabled=false;b.textContent=t}}
+b.disabled=false;b.replaceChildren(...t)}}
 
 // ----- nhạc: bắt đầu khi khách chạm "Mở thiệp" -----
 const au=$('au'),mu=$('mu');let want=false;
@@ -70,6 +70,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();
 
 // ----- cô dâu chú rể trên đai giấy và ở phần kết (vẽ trong nhay.js) -----
 const doi=new Set(),veDoi=(e,o)=>{const c=document.createElement('canvas');e.append(c);const d=nhay(c,o);d.thay=true;doi.add(d);return d};
+
+// ----- ngôn ngữ (câu dịch và nút chọn trong ngon-ngu.js) -----
+NN.chay();
 
 // ----- hiệu ứng -----
 $$('.wr').forEach(e=>{const w=document.createElement('span');w.append(...e.childNodes);e.append(w)});
@@ -108,7 +111,7 @@ else{
     // chạm vào nút hay bất cứ đâu trên bìa: đai giấy tuột xuống, rồi khách đi xuyên qua ô cửa vào trong ảnh
     const duoBia=veDoi(cover.querySelector('.band'),{net:'#3f521f',vua:.81,san:.125,day:2.4});
     // hai cách mở: khách chạm vào bìa, hoặc chờ CHO giây thì thiệp tự mở (chỉ đếm khi trang đang được nhìn thấy)
-    const CHO=1.7;let gio=0;cover.style.setProperty('--hen',CHO+'s');
+    const CHO=2.5;let gio=0;cover.style.setProperty('--hen',CHO+'s');
     const hen=()=>{clearTimeout(gio);cover.classList.remove('hen');if(document.hidden||!cover.onclick||root.classList.contains('dung'))return;void cover.offsetWidth;cover.classList.add('hen');gio=setTimeout(()=>cover.onclick?.(),CHO*1000)};
     document.addEventListener('visibilitychange',hen);$('mo').addEventListener('click',()=>setTimeout(hen));
     cover.onclick=()=>{cover.onclick=null;clearTimeout(gio);dau();ro?.disconnect();play();$('open').blur();cover.classList.add('go');
@@ -133,7 +136,7 @@ const f=()=>{q=0;const r=duo.getBoundingClientRect(),v=innerHeight,p=Math.min(1,
 addEventListener('scroll',()=>{q||=requestAnimationFrame(f)},{passive:true});addEventListener('resize',f);f()}
 // máy đang tắt hiệu ứng (Windows: Animation effects, iPhone: Giảm chuyển động): thiệp vẫn chạy, kèm nút để khách tạm dừng
 {const b=$('mo');b.hidden=!matchMedia('(prefers-reduced-motion:reduce)').matches;
-b.onclick=()=>{const p=root.classList.toggle('dung');doi.forEach(d=>p?d.pause():d.thay&&d.play());b.setAttribute('aria-pressed',p);b.setAttribute('aria-label',p?'Chạy chuyển động':'Tạm dừng chuyển động')}}
+b.onclick=()=>{const p=root.classList.toggle('dung');doi.forEach(d=>p?d.pause():d.thay&&d.play());b.setAttribute('aria-pressed',p);NN.nhan(b,p?'Chạy chuyển động':'Tạm dừng chuyển động')}}
 // nút "Xác nhận tham dự" cuộn tới form mà không ghi #rsvp vào địa chỉ
 $$('a[href="#rsvp"]').forEach(e=>e.onclick=v=>{v.preventDefault();$('rsvp').scrollIntoView({behavior:'smooth'})});
 // nền hoa hai bên trôi chậm theo nhịp cuộn

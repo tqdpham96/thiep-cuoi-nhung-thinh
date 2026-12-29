@@ -3,3 +3,5 @@ NT Script: dựng từ Ballet (Copyright 2020 The Ballet Project Authors), tăng
 Pinyon Script (ten.woff2, chỉ giữ chữ tiếng Việt): Copyright 2010 The Pinyon Script Project Authors.
 Lora: Copyright 2011 The Lora Project Authors.
 Tất cả theo SIL Open Font License 1.1: https://openfontlicense.org
+Gowun Batang (han-*.woff2, chỉ giữ chữ Hàn dùng trong thiệp): Copyright 2021 The Gowun Batang Project Authors.
+Cinzel (dau-*.woff2, chỉ giữ chữ có dấu tiếng Đức, Pháp): Copyright 2020 The Cinzel Project Authors.
