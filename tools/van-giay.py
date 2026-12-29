@@ -21,4 +21,4 @@ def out(rgb,kg,kc,kf,name):
     c=np.array(rgb,float)[None,None]*(1+(kg*g+kc*cl+kf*fib)[...,None])
     Image.fromarray(np.clip(c,0,255).astype('uint8')).save(name,quality=90,method=6)
 out((247,243,234),-.013,.003,.012,'img/giay.webp')
-out((45,58,30),-.050,.012,.02,'img/reu.webp')
+out((45,58,30),-.050,.020,.02,'img/reu.webp')
