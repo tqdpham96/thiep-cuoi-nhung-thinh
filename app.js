@@ -1,13 +1,13 @@
 const $=i=>document.getElementById(i), $$=s=>[...document.querySelectorAll(s)], root=document.documentElement;
 const WED=new Date('2027-01-23T11:00:00+07:00'), Y=2027, M=1, D=23;
 const ALBUM=[
-  ['k1','Hai bạn nắm tay giơ cao như đang khiêu vũ, dưới chân là hoa trắng','rgb(192,187,180)'],
+  ['k7','Hai bạn nắm tay, cô dâu cười sau bó tulip trắng','rgb(63,65,55)'],
   ['k2','Cô dâu thì thầm vào tai chú rể trên chiếc ghế gỗ','rgb(201,195,188)'],
   ['k3','Hai bàn tay đeo nhẫn cưới đặt lên nhau','rgb(169,146,130)'],
   ['k4','Cô dâu ngồi nghiêng giữa những bó hoa trắng','rgb(207,205,201)'],
   ['k5','Cô dâu ôm chầm lấy chú rể, cả hai cười rạng rỡ','rgb(186,178,173)'],
   ['k6','Hai bạn hôn nhau dưới tấm voan bay dài','rgb(82,90,75)'],
-  ['k7','Hai bạn nắm tay, cô dâu cười sau bó tulip trắng','rgb(63,65,55)'],
+  ['k1','Hai bạn nắm tay giơ cao như đang khiêu vũ, dưới chân là hoa trắng','rgb(192,187,180)'],
   ['k8','Hai bạn hôn nhau sau bó hoa, tấm voan bay quanh','rgb(95,98,86)'],
   ['k9','Chú rể bế bổng cô dâu giữa những cánh hoa bay','rgb(62,71,54)'],
   ['k10','Hai bạn nắm tay trên bãi cỏ, cô dâu quay lại cười','rgb(46,55,40)']];

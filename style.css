@@ -104,7 +104,7 @@ em,.it,#grid b,#cd small,#f label.l,#f legend{font-family:var(--f-it);font-style
 .vien{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);border-radius:calc(var(--w)/2) calc(var(--w)/2) 0 0;box-shadow:inset 0 0 0 calc(1.6*var(--u)) var(--champ),inset calc(5*var(--u)) calc(7*var(--u)) calc(13*var(--u)) rgba(6,10,2,.62),inset 0 0 calc(3*var(--u)) rgba(6,10,2,.6)}
 .vien::after{content:"";position:absolute;inset:calc(-8*var(--u)) calc(-8*var(--u)) 0;border:1px solid var(--champ);border-bottom:0;border-radius:calc(var(--w)/2 + 8*var(--u)) calc(var(--w)/2 + 8*var(--u)) 0 0;opacity:.6}
 /* hoa trong bó hoa cưới, mọc hai bên ô cửa */
-.bo{position:absolute;top:calc(var(--y) + var(--h) - var(--bh));height:var(--bh);width:calc(var(--bh)*130/330);--bh:min(calc(296*var(--u)),calc(var(--h)*.86));overflow:visible}
+.bo{position:absolute;top:calc(var(--y) + var(--h) - var(--bh));height:var(--bh);width:calc(var(--bh)*130/330);--bh:min(calc(256*var(--u)),calc(var(--h)*.745));overflow:visible}
 .bo.t{left:calc(var(--x) - var(--bh)*.272)}.bo.p{left:calc(var(--x) + var(--w) - var(--bh)*.122);transform:scaleX(-1);--bh:min(calc(236*var(--u)),calc(var(--h)*.68))}
 .n,.m,.p,.v{fill:none;stroke:var(--champ);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}.p{fill:#33421f}.v{fill:#4a4e27}.m{stroke-width:.6;opacity:.75}
 .lop .mono{position:absolute;left:calc(var(--x) + var(--w)/2 - 24*var(--u));top:calc(var(--y) - 28*var(--u));width:calc(48*var(--u));aspect-ratio:1;border-radius:50%;background:var(--reu);box-shadow:0 0 0 1px var(--champ),0 calc(3*var(--u)) calc(7*var(--u)) rgba(6,10,2,.55)}
@@ -245,7 +245,7 @@ em,.it,#grid b,#cd small,#f label.l,#f legend{font-family:var(--f-it);font-style
 .voan{position:absolute;z-index:9999;inset:-10% -30%;opacity:0;pointer-events:none;background:linear-gradient(100deg,transparent 22%,rgba(255,253,244,.1) 34%,rgba(255,253,244,.42) 47%,rgba(255,253,244,.16) 54%,rgba(255,253,244,.3) 60%,transparent 74%)}
 #al .vien{inset:0;left:0;top:0;width:100%;height:100%;pointer-events:none;box-shadow:inset 0 0 0 calc(1.4*var(--u)) var(--champ)}
 #al .vien::after{inset:calc(-8*var(--u));border-bottom:1px solid var(--champ);border-radius:calc(var(--w)/2 + 8*var(--u)) calc(var(--w)/2 + 8*var(--u)) 0 0}
-#al .bo{top:auto;bottom:calc(-8*var(--u));--bh:calc(var(--w)*.68);pointer-events:none}#al .bo.t{left:calc(var(--bh)*-.29)}#al .bo.p{left:auto;right:calc(var(--bh)*-.29);--bh:calc(var(--w)*.52)}
+#al .bo{top:auto;bottom:calc(-8*var(--u));--bh:calc(var(--w)*.56);pointer-events:none}#al .bo.t{left:calc(var(--bh)*-.275)}#al .bo.p{left:auto;right:calc(var(--bh)*-.29);--bh:calc(var(--w)*.52)}
 #end footer{position:relative;z-index:0}#end footer::before{inset:0 -8%}.nav::before{inset:-10% 18%}.nav{position:relative;z-index:1;display:grid;grid-template-columns:48px 64px 48px;justify-content:center;align-items:center;margin-top:calc(26*var(--u))}
 .nav button{height:48px;padding:13px;border:0;background:none;color:var(--champ);cursor:pointer}.nav svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.5}
 #tu{display:flex;align-items:center;justify-content:center;gap:calc(9*var(--u));padding:0;white-space:nowrap}#tu svg{width:17px;height:17px;opacity:.85}
