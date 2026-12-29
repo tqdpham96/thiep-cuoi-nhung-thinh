@@ -270,12 +270,12 @@ em,.it,#grid b,#cd small,#f label.l,#f legend{font-family:var(--f-it);font-style
 /* cao hơn màn hình thì neo theo mép trên, để khách không bị mất phần ảnh */
 #end{position:sticky;bottom:min(0px,calc(100svh - var(--h,0px)));z-index:0;overflow:hidden;display:flex;flex-direction:column;min-height:100svh;background:radial-gradient(90% 40% at 50% 74%,rgba(255,250,214,.09),transparent 75%),linear-gradient(rgba(12,18,8,.55),rgba(12,18,8,.12) 70%),var(--hoatiet),var(--reu)}
 /* ảnh giữ trọn chiều ngang để thấy đủ tấm voan bay, chân ảnh tan dần vào nền giấy */
-#end figure{flex:none;overflow:hidden;-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}
-#end img{transform-origin:0 40%}
+#end figure{flex:none;overflow:hidden;-webkit-mask:linear-gradient(#000 93%,transparent);mask:linear-gradient(#000 93%,transparent)}
+#end img{transform-origin:0 100%}
 .js #end.vao img{animation:gan 16s ease-in-out infinite alternate}@keyframes gan{from{transform:none}to{transform:scale(1.07)}}
 #end>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.trich{position:absolute;right:calc(12*var(--u));top:calc(26*var(--u));width:calc(150*var(--u));text-shadow:0 1px 9px rgba(0,0,0,.7)}
-.trich .script{font-size:calc(33*var(--u))}.trich .it{margin-top:calc(-1*var(--u));font-size:calc(17*var(--u));line-height:1.38}
+.trich{position:absolute;right:calc(16*var(--u));top:calc(30*var(--u));width:calc(200*var(--u));text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.trich .script{font-size:calc(42*var(--u))}.trich .it{margin-top:calc(-2*var(--u));font-size:calc(19*var(--u));line-height:1.38}
 .ket{position:relative;z-index:0;margin:calc(-34*var(--u)) 0 auto}.ket::before{inset:36% 2% -4%}
 #end .ket+footer{margin-top:calc(22*var(--u))}
 #end .stage{height:calc(142*var(--u));margin:0 0 calc(12*var(--u))}

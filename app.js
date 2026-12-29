@@ -6,7 +6,7 @@ const ALBUM=[
   ['k3','Hai bàn tay đeo nhẫn cưới đặt lên nhau','rgb(169,146,130)'],
   ['k4','Cô dâu ngồi nghiêng giữa những bó hoa trắng','rgb(207,205,201)'],
   ['k5','Cô dâu ôm chầm lấy chú rể, cả hai cười rạng rỡ','rgb(186,178,173)'],
-  ['k6','Chú rể cầm tấm voan dài chạy qua trước cô dâu','rgb(50,58,44)'],
+  ['k6','Hai bạn hôn nhau dưới tấm voan bay dài','rgb(82,90,75)'],
   ['k7','Hai bạn nắm tay, cô dâu cười sau bó tulip trắng','rgb(63,65,55)'],
   ['k8','Hai bạn hôn nhau sau bó hoa, tấm voan bay quanh','rgb(95,98,86)'],
   ['k9','Chú rể bế bổng cô dâu giữa những cánh hoa bay','rgb(62,71,54)'],
@@ -28,7 +28,7 @@ const tick=()=>{const t=Math.max(0,Math.floor((WED-Date.now())/1000));[Math.floo
 {const al=$('al'),kh=al.querySelector('.khung'),voan=al.querySelector('.voan'),tu=$('tu'),lb=$('lb'),n=ALBUM.length;let cur=-1,z=0,luot=0,thay=false,giu=false,dung=false;
 kh.prepend(...ALBUM.map(([,t],i)=>{const f=document.createElement('figure');f.innerHTML=`<img alt="${t}" draggable="false" width="720" height="1080">`;f.ariaHidden='true';return f}));
 $('vach').innerHTML='<i></i>'.repeat(n);
-const F=[...kh.querySelectorAll('figure')],V=[...$('vach').children],nap=i=>{const m=F[(i+n)%n].firstChild;if(!m.src)m.src=`img/${ALBUM[(i+n)%n][0]}.jpg?v=2`;return m};
+const F=[...kh.querySelectorAll('figure')],V=[...$('vach').children],nap=i=>{const m=F[(i+n)%n].firstChild;if(!m.src)m.src=`img/${ALBUM[(i+n)%n][0]}.jpg?v=3`;return m};
 const nghi=()=>al.classList.toggle('nghi',!thay||giu||dung||lb.open);
 const go=async(i,h=1)=>{i=(i+n)%n;if(i===cur)return;const k=++luot,m=nap(i),dau=cur<0;await Promise.race([m.decode?.().catch(()=>{}),new Promise(r=>setTimeout(r,2500))]);if(k!==luot)return;
   cur=i;const f=F[i];f.className='';void f.offsetWidth;f.style.zIndex=++z;f.style.setProperty('--h',h);f.className='hien'+(dau?'':h>0?' toi':' toi lui');
