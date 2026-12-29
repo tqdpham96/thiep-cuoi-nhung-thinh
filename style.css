@@ -201,10 +201,11 @@ em,.it,#grid b,#cd small,#f label.l,#f legend{font-family:var(--f-it);font-style
 .duong svg{width:calc(20*var(--u));fill:currentColor}
 
 /* ---------- 4. just married, lịch ---------- */
-#just{overflow:hidden;height:calc(600*var(--u))}
-#just img{height:100%;object-fit:cover;object-position:50% 100%}
-#just .t{position:absolute;inset:calc(44*var(--u)) 0 auto;text-shadow:0 1px 12px rgba(0,0,0,.5)}
-#just .script{color:var(--white)}#just .name{margin-top:calc(-8*var(--u));color:var(--champ)}
+/* màn hình cao thì ảnh nở thêm tối đa 13%; hai bên cô dâu chú rể luôn còn chỗ thở; đỉnh ảnh tan vào nền tối; chữ nằm giữa đỉnh trang và mái tóc */
+#just{--w:clamp(400*var(--u),47.2svh,452*var(--u));overflow:hidden;height:calc(600*var(--u));background:#0a0f07}
+#just img{position:absolute;bottom:0;left:calc(50% - var(--w)/2);width:var(--w);max-width:none;height:auto;-webkit-mask:linear-gradient(transparent,rgba(0,0,0,.14) 7%,rgba(0,0,0,.55) 22%,#000 42%);mask:linear-gradient(transparent,rgba(0,0,0,.14) 7%,rgba(0,0,0,.55) 22%,#000 42%)}
+#just .t{position:absolute;inset:0 0 calc(var(--w)*1.115);display:flex;flex-direction:column;text-shadow:0 1px 12px rgba(0,0,0,.5)}#just .t::before{content:"";flex:3}#just .t::after{content:"";flex:2}
+#just .script{margin:0;font-size:calc(62*var(--u));line-height:1.2;color:var(--white)}#just .name{margin-top:calc(-9*var(--u));font-size:calc(40*var(--u));line-height:1.2;color:var(--champ)}
 #cal{padding:var(--s4) calc(30*var(--u))}
 #cal .y{font-size:calc(74*var(--u));line-height:1.1;color:var(--gold)}
 #cal .m{margin-top:calc(-8*var(--u));color:var(--moss2)}
@@ -219,14 +220,15 @@ em,.it,#grid b,#cd small,#f label.l,#f legend{font-family:var(--f-it);font-style
 
 /* ---------- 5. timeline ---------- */
 #tl{overflow:hidden;padding:var(--s4) 0 calc(330*var(--u))}
-#tl>img{position:absolute;left:0;bottom:0;height:calc(600*var(--u));object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
+#tl>img{position:absolute;left:calc(-52*var(--u));bottom:0;width:calc(452*var(--u));max-width:none;height:calc(678*var(--u));object-fit:cover;-webkit-mask:linear-gradient(transparent,#000 60%);mask:linear-gradient(transparent,#000 60%)}
 #tl h2,#tl ol{position:relative}
-#tl ol{margin:var(--s2) auto 0;width:calc(334*var(--u));text-align:left;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-#tl li{display:grid;grid-template-columns:calc(82*var(--u)) calc(46*var(--u)) 1fr;column-gap:calc(16*var(--u));align-items:center;height:calc(88*var(--u));position:relative}
+/* khối lịch rộng vừa đúng chữ dài nhất của từng ngôn ngữ, nên lề trái và phải luôn bằng nhau */
+#tl ol{margin:var(--s2) auto 0;width:max-content;text-align:left;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+#tl li{display:grid;grid-template-columns:calc(60*var(--u)) calc(46*var(--u)) 1fr;column-gap:calc(16*var(--u));align-items:center;height:calc(88*var(--u));position:relative}
 #tl time{text-align:right}
 #tl li svg{width:100%;fill:none;stroke:var(--champ);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
 /* chỉ vàng nối các mốc, kéo dài dần theo từng mốc */
-#tl li+li::before{content:"";position:absolute;left:calc(121*var(--u));top:calc(-15*var(--u));width:1px;height:calc(30*var(--u));background:var(--champ);opacity:.7;transform-origin:50% 0}
+#tl li+li::before{content:"";position:absolute;left:calc(99*var(--u));top:calc(-15*var(--u));width:1px;height:calc(30*var(--u));background:var(--champ);opacity:.7;transform-origin:50% 0}
 .js #tl li::before{transform:scaleY(0);transition:transform 1s var(--ease)}.js #tl li.in::before{transform:none}
 
 /* ---------- 6. ảnh, xác nhận ---------- */

@@ -17,5 +17,6 @@ def lam(i):
 if __name__=='__main__':
     R=list(ThreadPoolExecutor(3).map(lam,range(10)))
     im=mo('01198');W,H=im.size;im=im.crop((0,int(.17*H),W,int(1*H)));im=mau(im.resize((1320,im.height*1320//W),Image.LANCZOS),'v');im.save(f'{O}/end.jpg',quality=85,progressive=True);print(im.size)
+    im=mo('01074');W,H=im.size;im=im.crop((int(.174*W),0,int(.874*W),int(.99*H)));im=mau(im.resize((1200,2546),Image.LANCZOS),'v');im.save(f'{O}/just3.jpg',quality=82,progressive=True)
     print([tuple(int(v) for v in np.asarray(r.resize((1,1),Image.BOX))[0,0]) for r in R])
     o=Image.new('RGB',(2000,610));[o.paste(r.resize((198,297)),(i%10*200,0)) for i,r in enumerate(R)];o.save('/tmp/a2/k.jpg')
