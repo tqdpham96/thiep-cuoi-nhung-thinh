@@ -18,7 +18,7 @@ const CHU={
 'Ông Phạm Quý Hưng':['Mr. Phạm Quý Hưng','Herr Phạm Quý Hưng','M. Phạm Quý Hưng','부 Phạm Quý Hưng'],
 'Bà Vũ Thị Thanh Trà':['Mrs. Vũ Thị Thanh Trà','Frau Vũ Thị Thanh Trà','Mme Vũ Thị Thanh Trà','모 Vũ Thị Thanh Trà'],
 'Kính mời đến chung vui':['Together with our families,','Gemeinsam mit unseren Familien','Nos deux familles ont la joie','두 집안이 함께하는 기쁜 날,'],
-'cùng hai gia đình chúng con':['we invite you to celebrate with us','laden wir euch herzlich ein','de vous inviter à la fête','귀한 걸음으로 축하해 주세요'],
+'cùng hai con chúng tớ':['we invite you to celebrate with us','laden wir euch herzlich ein','de vous inviter à la fête','귀한 걸음으로 축하해 주세요'],
 '11:00, Thứ Bảy':['Saturday, 11:00 AM','Samstag, 11:00 Uhr','Samedi, 11 h 00','오전 11시'],
 'Tháng 1':['January','Januar','Janvier','2027년 1월'],
 'Năm 2027':['2027','2027','2027','토요일'],
